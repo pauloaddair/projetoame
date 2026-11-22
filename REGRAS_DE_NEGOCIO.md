@@ -162,6 +162,19 @@ flowchart TD
 
 ---
 
+## 9. Modelo de Operação B2B em Grandes Feiras (Parceria APS × FESPA 2027)
+- **Padrão de Trabalho Assistido:** É mandatória a proporção máxima de **1 monitor técnico especializado para cada grupo de 5 jovens atendentes**. Nenhuma contratação de estande opera sem monitor credenciado.
+- **Tabela Oficial de Referência B2B:**
+  - *Recepção / Apoio de Estande:* Diária de **R$ 350,00** (até 6 horas de atuação assistida), com repasse diário imediato ao término de cada dia de feira.
+  - *Atração Especial — AME DJs:* Apresentação contínua de 1 hora com 4 atendentes DJs e 1 DJ-monitor por **R$ 1.200,00**, voltada a coquetéis de relacionamento e lançamentos.
+  - *Baristas de Cafés Especiais:* Atendimento técnico de espresso por **R$ 350,00** a diária.
+- **Contrapartidas Institucionais & ESG:**
+  - Emissão do Selo Digital Vetorizado *"Estande Inclusivo FESPA 2027"* para catálogos e redes sociais.
+  - Fornecimento de bottons oficiais de identificação (*"Nossa Equipe Apoia a Inclusão"*).
+- **Kit de Disparos Cadenciados para Promotoras:** Documentado em `KIT_EMAILS_APS_SANDRA_FESPA2027.md` e espelhado em `apoio/` (.docx via Pandoc), estruturando 4 fases de comunicação oficial (Endosso, ESG, Atrações/DJs e Fechamento de Escalas).
+
+---
+
 ## 🔗 Conexões & Ecossistema
 - **Infraestrutura:** [[VPS1_Hostinger]] (Apache / PHP / MariaDB Produção), [[VPS2_NASANET]] (Evolution API / LiteLLM Gateway), [[VPS3_Inferencia]] (Ollama / Python Biometria).
 - **Projetos Relacionados:** [[PRINTADVISOR]] (Parceria Web-to-Print / AlphaGraphics), [[AUTOMACAO]] (Orquestração & CI/CD Noturno), [[contacteme]] (Crachás Virtuais e Cartão Digital), [[cafezinhosocial]] (Doações Pix).

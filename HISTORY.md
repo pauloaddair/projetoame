@@ -17,6 +17,29 @@ relacionados:
 
 # Histórico de Trabalho - Projeto AME
 
+- **22/11/2026 - Elaboração do Kit de E-mails & Comunicados Oficiais APS × Projeto A.M.E. (FESPA 2027):**
+    - **Contexto & Acordo Institucional:** Em continuidade ao alinhamento de 19/11 com Alexandre Keese e antecipando a agenda de 24/11 com Sandra (Diretoria Executiva e Operacional da APS Eventos Corporativos), que já contratou 2 atendentes do Projeto A.M.E. para o credenciamento central da FESPA Digital Printing 2027 (Março/2027 no Expo Center Norte).
+    - **Estruturação do Kit Turnkey (`KIT_EMAILS_APS_SANDRA_FESPA2027.md`):**
+        - Elaborado documento canônico no padrão corporativo com mensagem de alinhamento executivo para Sandra, cronograma tático de 4 janelas de envio (Novembro a Fevereiro), fluxo integrado em diagrama Mermaid e 4 templates completos de e-mail com múltiplos assuntos de alta conversão:
+            1. *Template 1 (Endosso Institucional Oficial):* Promotora lidera pelo exemplo e recomenda a contratação da equipe aos 156 expositores.
+            2. *Template 2 (Diferencial ESG & Selo Estande Inclusivo):* Foco em diretores de Marketing e RH/D&I, destacando bottons, selo digital para catálogo e engajamento em redes.
+            3. *Template 3 (Atrações Especiais):* AME DJs (show de 1h a R$ 1.200,00) e Baristas para estandes com coquetéis, happy hours e lançamentos.
+            4. *Template 4 (Alerta Operacional):* Encerramento antecipado das escalas de trabalho assistido (1 monitor para cada 5 jovens) até 15 de fevereiro.
+        - Inclusas *Pílulas de Transmissão Rápida para WhatsApp* para o time de atendimento da APS e *FAQ Operacional de Suporte* respondendo sobre diárias (R$ 350/6h), pagamentos, repasses diários e supervisão.
+    - **Compilação Pandoc:** Gerada a versão executiva em Word em `apoio/2026-11-22 — Kit de E-mails e Comunicados APS — Projeto AME FESPA 2027.docx` (19.420 bytes) para entrega formal à Sandra da APS.
+    - **Status da Tarefa:** Tarefa `task_projetoame_05` no painel atualizada para a reunião de alinhamento de 24/11.
+
+- **10/11/2026 - Conclusão da Escala Morumbi Town (14/11) & Enriquecimento dos 150 Expositores da FESPA:**
+    - **Escala de Atendentes Papai Noel (Morumbi Town):** Escala de 4 vagas concluída e registrada oficialmente no site com os atendentes *Isadora Brigo, João Paulo Moreira Rodrigues Leite, Luiz Renato Justo Daniel e Patrick Romano Gibim*. Tarefa `task_projetoame_01` concluída no painel.
+    - **Base Integrada de Prospecção FESPA 2027:** Extraída a base qualificada de 150 empresas com estande físico e localização na FESPA (`vb_expositores.sql` no Expo Center Norte), gerando o arquivo pronto para prospecção em [`apoio/expositores_fespa_prospeccao_2027.csv`](file:///F:/01_Projetos/Ativos/PROJETO_AME/apoio/expositores_fespa_prospeccao_2027.csv).
+    - **Atributos dos Leads:** Cada empresa conta com número de estande, localização de rua/avenida, domínio, cargo do tomador de decisão (Diretor Comercial / Marketing & Eventos) e script de WhatsApp hiper-personalizado com a oferta da APS, recepção inclusiva e apresentação dos AME DJs. Tarefa `task_projetoame_04` concluída no painel.
+
+- **09/11/2026 - Planejamento da Campanha FESPA 2027, Landing Page Inclusiva & Orquestração AIANET/ageNET:**
+    - **E-mail APS Expositores:** Análise do comunicado oficial da APS Eventos recomendando o Projeto A.M.E. para os expositores da FESPA Digital Printing 2027 (Março/2027 no Expo Center Norte).
+    - **Landing Page Estande Inclusivo:** Desenvolvida a página [`pages/fespa2027.php`](file:///F:/01_Projetos/Ativos/PROJETO_AME/VPS/public_html/pages/fespa2027.php) com endosso oficial da APS, oferta de recepção (R$ 350,00/diária até 6h com monitor para cada 5 atendentes, repasse diário), apresentação AME DJs (R$ 1.200,00/show de 1h com 4 DJs especiais + monitor), Selo Digital "Estande Inclusivo" e bottons físicos.
+    - **Plano de Campanha Turnkey:** Criado o documento [`PLANO_CAMPANHA_FESPA_2027.md`](file:///F:/01_Projetos/Ativos/PROJETO_AME/PLANO_CAMPANHA_FESPA_2027.md) integrando Squad AIANET (roteiros de copy da Helena, vídeo teaser dos DJs pelo Diego no Remotion) e esteira ageNET (disparos cadenciados via WhatsApp e triagem automática para Regina Justo e Paulo Addair).
+    - **Mapeamento de Base de Expositores:** Localizada a base de 156 expositores de grandes formatos no Virtual Bag (`VIRTUAL_BAG/APOIO/expositores.sql`) para cruzamento e enriquecimento via agente Marcelo / AIsa.
+
 - **07/11/2026 - Integração Dinâmica de Certificações Oficiais no Currículo Inclusivo (`pages/curriculo.php`):**
     - **Exibição Dinâmica de Especialidades (Web e PDF):**
         - Atualizada a página `pages/curriculo.php` para consultar a nova tabela `candidatos_especialidades`.
