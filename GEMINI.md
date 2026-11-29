@@ -41,7 +41,7 @@ skills:
 | **AGO 2026**    | 🏛️ **Convocada para 17/10/2026 (Híbrida — SENAI / Google Meet)** — Edital publicado em `/edital_ago_2026` em 07/10/2026 |
 | **Governança**  | Estatuto integral (38 arts.) em `ESTATUTO_VIGENTE_TEXTO_INTEGRAL.md` · reforma proposta em `ANALISE_ESTATUTO_E_REFORMA_2026.md` · Edital formal em `EDITAL_CONVOCACAO_AGO_17OUT2026.md` |
 | **Domínios**    | `projetoame.org`, `abiat.org.br`, `projetoame.ong.br`, `projetoame.org.br`, `amedjs.ong.br`, `lovecoffee.ong.br` |
-| **Última Atualização** | 15/11/2026: Criada e publicada em produção a página oficial de orçamento B2B (`/orcamento`), com calculadora em tempo real de trabalho assistido (1 monitor para cada 5 atendentes) e integração com WhatsApp comercial, conectada à rota `vbag.com.br/ame` do Calendário Perpétuo em madeira. Tarefa task_projetoame_05 adicionada ao painel. |
+| **Última Atualização** | 28/11/2026: Registrada Articulação Institucional 2027 pós-abertura da 3ª EXPO TEA (Guinness World Records — `ARTICULACAO_INSTITUCIONAL_2027.md`) com contatos de Silvia Grecco (SMPED — reunião pós-06/12), Bruna e Vivi Macedo (EXPO TEA), integrados à rede com Marcos da Costa (SEDPcD) e Marco Pellegrini; agendado disparo via `net3778` (VPS2) para 29/11 às 09h00 e registradas `task_projetoame_06..08` no Painel. |
 
 ### 🖥️ Ambiente Local (SOHO)
 | Campo         | Valor                                                                   |

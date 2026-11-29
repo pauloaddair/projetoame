@@ -17,6 +17,15 @@ relacionados:
 
 # Histórico de Trabalho - Projeto AME
 
+- **28/11/2026 - Articulação Institucional 2027 pós-Abertura da 3ª EXPO TEA (Guinness World Records) & Agendamento WhatsApp (`net3778`):**
+    - **Contexto & Presença Institucional (27/11/2026):** Presença na abertura da **3ª Edição da EXPO TEA** (Centro de Eventos PRO MAGNO, Casa Verde — São Paulo/SP), recordista do **Guinness World Records** como o maior evento de autismo (TEA) e pessoas com deficiência (PcD) do mundo, a convite do **Sérgio Dojo** (escola de Parakaratê do Luiz Renato). O evento contou com o Prefeito Ricardo Nunes, primeira-dama, comitiva política e **Silvia Grecco** (Secretária Municipal da Pessoa com Deficiência — SMPED).
+    - **Novas Frentes & Alavancagem 2027 (`ARTICULACAO_INSTITUCIONAL_2027.md`):**
+        - **SMPED (Silvia Grecco):** Reconheceu Paulo Addair de agendas anteriores do Projeto AME e solicitou contato direto após **06/12/2026** para reunião de alinhamento de ações 2027 (`(11) 3913-4006` / `(11) 96231-3111`).
+        - **EXPO TEA (Bruna e Vivi Macedo):** Interesse explícito em levar o Projeto AME (Atendentes assistidos, AME DJs, Fotografia Inclusiva SENAI e LOVE Coffee) para os próximos eventos em 2027 (`(11) 95949-9102` e `(11) 96220-7676`).
+        - **Rede Estadual & Nacional:** Consolidação do plano integrado somando os contatos pré-existentes com **Marcos da Costa** (Secretário Estadual SEDPcD-SP) e **Marco Pellegrini** (ex-Secretário Estadual e Nacional PcD).
+    - **Agendamento WhatsApp (`net3778` / VPS2):** Validada blindagem `BYPASS_SILENT` da Eda para contatos externos no `00_Evolution_Universal_Router` e agendado disparo autônomo na VPS2 para **domingo, 29/11/2026 às 09:00 (BRT)** — último dia da EXPO TEA — para Silvia Grecco, Bruna e Vivi Macedo.
+    - **Painel de Tarefas:** Registradas `task_projetoame_06`, `task_projetoame_07` e `task_projetoame_08` em `painel/DB_TAREFAS.json`.
+
 - **22/11/2026 - Elaboração do Kit de E-mails & Comunicados Oficiais APS × Projeto A.M.E. (FESPA 2027):**
     - **Contexto & Acordo Institucional:** Em continuidade ao alinhamento de 19/11 com Alexandre Keese e antecipando a agenda de 24/11 com Sandra (Diretoria Executiva e Operacional da APS Eventos Corporativos), que já contratou 2 atendentes do Projeto A.M.E. para o credenciamento central da FESPA Digital Printing 2027 (Março/2027 no Expo Center Norte).
     - **Estruturação do Kit Turnkey (`KIT_EMAILS_APS_SANDRA_FESPA2027.md`):**
