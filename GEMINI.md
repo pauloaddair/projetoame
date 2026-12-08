@@ -41,7 +41,7 @@ skills:
 | **AGO 2026**    | 🏛️ **Convocada para 17/10/2026 (Híbrida — SENAI / Google Meet)** — Edital publicado em `/edital_ago_2026` em 07/10/2026 |
 | **Governança**  | Estatuto integral (38 arts.) em `ESTATUTO_VIGENTE_TEXTO_INTEGRAL.md` · reforma proposta em `ANALISE_ESTATUTO_E_REFORMA_2026.md` · Edital formal em `EDITAL_CONVOCACAO_AGO_17OUT2026.md` |
 | **Domínios**    | `projetoame.org`, `abiat.org.br`, `projetoame.ong.br`, `projetoame.org.br`, `amedjs.ong.br`, `lovecoffee.ong.br` |
-| **Última Atualização** | 28/11/2026: Registrada Articulação Institucional 2027 pós-abertura da 3ª EXPO TEA (Guinness World Records — `ARTICULACAO_INSTITUCIONAL_2027.md`) com contatos de Silvia Grecco (SMPED — reunião pós-06/12), Bruna e Vivi Macedo (EXPO TEA), integrados à rede com Marcos da Costa (SEDPcD) e Marco Pellegrini; agendado disparo via `net3778` (VPS2) para 29/11 às 09h00 e registradas `task_projetoame_06..08` no Painel. |
+| **Última Atualização** | 08/12/2026: Publicado e homologado na VPS1 (`HTTP 200`) o módulo do **2º Encontro de Inclusão Através do Trabalho (30/01/2027)**: landing page com inscrições próprias de 90 vagas + QR (`projetoame.org/encontro2027`), API `.ics`/check-in/escala/certificados 2026 (`include/api_encontro2027.php`) e cockpit admin (`/admin/encontro2027`), com governança de perfis/logos ocultos até formalização. |
 
 ### 🖥️ Ambiente Local (SOHO)
 | Campo         | Valor                                                                   |
@@ -80,6 +80,10 @@ skills:
 | `pages/adminescala.php`         | Painel admin de escala, chamada por horário e diárias PIX |
 | `pages/atestados.php`           | Painel de gestão e emissão de atestados/certificados      |
 | `pages/gerar_atestado.php`     | Gerador FPDF de matrícula, certificado pleno ou parcial   |
+| `pages/encontro2027.php`        | Landing page, inscrições próprias (90 vagas) e credencial QR do 2º Encontro (30/01/2027) |
+| `pages/adminencontro2027.php`   | Cockpit admin do 2º Encontro (check-in QR, certificados 2026, escala e exports) |
+| `include/api_encontro2027.php`  | Endpoints `.ics`, inscrições, check-in, toggles LGPD e criação de escala |
+| `include/encontro2027_helpers.php` | Config JSON segura, tabela `encontro2027_inscricoes` e cálculo de formandos 2026 |
 | `pages/adminindex.php`          | Dashboard administrativo                     |
 | `pages/meuperfil.php`           | Portal do Associado (abas + dependentes)     |
 | `pages/curriculo.php`           | Currículo inclusivo + geração PDF            |

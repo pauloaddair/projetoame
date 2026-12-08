@@ -61,6 +61,12 @@ if ($parametros[0] === 'escala') {
             $og_url = "https://projetoame.org/escala?evento_id={$ev_id}";
         }
     }
+} elseif (in_array(strtolower($parametros[0]), ['encontro2027', 'encontro', '2encontro'], true)) {
+    $titulo = "2º Encontro de Inclusão Através do Trabalho (30/01/2027) — Projeto A.M.E.";
+    $og_title = "2º Encontro de Inclusão Através do Trabalho — Sábado, 30/01/2027";
+    $og_description = "Auditório Max Schrappe (UNISENAI Theobaldo de Nigris, SP) • 9h00 às 18h30 • 4 painéis, Entrega dos Certificados 2026, Lançamento 'Eu Sou Feliz' e Happy Hour AME DJs. Inscrições gratuitas (90 vagas).";
+    $og_image = "https://projetoame.org/img/ame2023.jpg";
+    $og_url = "https://projetoame.org/encontro2027";
 }
 
 $rota_limpa = preg_replace('/[^a-zA-Z0-9_\-]/', '', $parametros[0]);
@@ -116,6 +122,8 @@ if (in_array($rota_limpa, $paginas_sem_template) || ($rota_limpa === 'curriculo'
             $rota_alvo = 'meuperfil';
         } elseif ($rota_alvo === 'novoevento') {
             $rota_alvo = 'adminnovaatividade';
+        } elseif (in_array(strtolower($rota_alvo), ['encontro', '2encontro'], true)) {
+            $rota_alvo = 'encontro2027';
         }
         
         $candidatos_publico = [

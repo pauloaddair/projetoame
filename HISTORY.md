@@ -17,6 +17,23 @@ relacionados:
 
 # Histórico de Trabalho - Projeto AME
 
+- **08/12/2026 - Publicação na VPS1 do Ecossistema Próprio do 2º Encontro de Inclusão Através do Trabalho (`30/01/2027`):**
+    - **Substituição do Sympla por Plataforma Própria:** Implementadas e implantadas na VPS1 (`projetoame.org`) a landing page pública `/encontro2027` (aliases `/encontro` e `/2encontro`) com limite de **90 vagas**, lista de espera automática, deduplicação por e-mail e geração instantânea de credencial QR (`ENC27-XXXXXX`), além do endpoint público `.ics` (`include/api_encontro2027.php?action=ics`).
+    - **Cockpit Administrativo (`/admin/encontro2027`):** Gestão de inscritos com check-in por QR/leitor, conferência em lote dos formandos dos **Cursos de 2026** (para emissão e entrega de certificados no Bloco 4), geração idempotente da atividade e 4 turnos na escala oficial (`eventos_marcados`/`horarios`), exportação CSV/JSON (`ageNET`) e chaves individuais de autorização pública (`autorizado_publico` / `formalizado`) para palestrantes e apoiadores.
+    - **Governança LGPD & Marcas + Segurança:** Enquanto as formalizações estão em andamento, a página pública exibe apenas descrições temáticas genéricas por bloco e omite logos de terceiros; `data/.htaccess` protege `data/encontro2027_config.json` com `HTTP 403` e `export_csv` exige sessão nível >= 3 (`HTTP 403` se não autenticado).
+    - **Homologação em Produção (VPS1):** Validados `php -l` remoto, propriedade `projetoame:projetoame`, criação da tabela `encontro2027_inscricoes` no banco `projetoame` e respostas `HTTP 200`/`403` esperadas.
+
+- **06/12/2026 - Agenda 2027: 2º Encontro de Inclusão Através do Trabalho confirmado para 30/01/2027:**
+    - **Data e Local:** **30/01/2027** no **Auditório Marx Schrappe (UNISENAI)** — reserva confirmada, capacidade para **90 pessoas**.
+    - **Confirmados:** **DOWNLANDIA**, **SMPED**, **AlphaGraphics**, **Armando Campos Mello** (RP da UBRAFE) e **DJ Pedro**.
+    - **Aguardando confirmação:** **Guilherme Brito** (ALESP), **Cid Torquato** e demais convidados.
+    - **Prospecções 2027 (CRM):** Digitalização planejada do caderno de contatos e cartões de visita coletados pela Regina para OCR via harness e importação no **iController CRM** (tenant Projeto AME).
+
+- **29/11/2026 - Disparo institucional `net3778` confirmado (Silvia Grecco, Vivi Macedo e Bruna):**
+    - **Execução:** Os disparos agendados na VPS2 para as **09h00 de 29/11** — último dia da 3ª EXPO TEA — foram **realizados com sucesso**, confirmado pelo Paulo. Mensagens de apresentação/referência do Projeto AME entregues a **Silvia Grecco** (SMPED), **Vivi Macedo** e **Bruna** (organização da EXPO TEA); os três recebimentos voltaram OK.
+    - **Primeiro retorno:** **Vivi Macedo já respondeu**, abrindo a conversa sobre a participação do Projeto AME nas edições 2027 da EXPO TEA.
+    - **Desdobramentos no painel:** `task_projetoame_06` fechada como concluída em 29/11. Seguem `task_projetoame_07` (reunião presencial de alinhamento com a SMPED a partir de **07/12**, levando o Dossiê Executivo 2027) e `task_projetoame_08` (agenda pós-evento com Bruna e Vivi, costurada com Marcos da Costa/SEDPcD-SP e Marco Pellegrini). Referência: [[ARTICULACAO_INSTITUCIONAL_2027]].
+
 - **28/11/2026 - Articulação Institucional 2027 pós-Abertura da 3ª EXPO TEA (Guinness World Records) & Agendamento WhatsApp (`net3778`):**
     - **Contexto & Presença Institucional (27/11/2026):** Presença na abertura da **3ª Edição da EXPO TEA** (Centro de Eventos PRO MAGNO, Casa Verde — São Paulo/SP), recordista do **Guinness World Records** como o maior evento de autismo (TEA) e pessoas com deficiência (PcD) do mundo, a convite do **Sérgio Dojo** (escola de Parakaratê do Luiz Renato). O evento contou com o Prefeito Ricardo Nunes, primeira-dama, comitiva política e **Silvia Grecco** (Secretária Municipal da Pessoa com Deficiência — SMPED).
     - **Novas Frentes & Alavancagem 2027 (`ARTICULACAO_INSTITUCIONAL_2027.md`):**

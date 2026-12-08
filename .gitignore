@@ -62,3 +62,5 @@ wp-config.php
 # --- Higiene de 30/10/2026: segredo/dump/backup destrackeado (git rm --cached) ---
 /VPS/public_html/docs/backup_projetoAME_2025-01-14-13-46-48.zip
 /VPS/public_html/docs/backup_projetoAME_2025-03-12-14-45-24.zip
+
+/VPS/public_html/data/
