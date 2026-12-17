@@ -1,0 +1,67 @@
+{
+  "galerias": [
+    {
+      "turma_slug": "turma-2-2026",
+      "turma_ano": 2026,
+      "slug": "turma-2-aulas",
+      "titulo": "Aulas e visitas",
+      "curto": "Aulas e visitas",
+      "tipo": "turma",
+      "badge": "Registros da turma",
+      "subtitulo": "Seleção de 7 imagens das aulas e da visita técnica",
+      "fotos": [
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2026-02-13 — FOTOGRAFIA SENAI/IMG-20260220-WA0019.jpg", "alt": "Instrutor e alunos em atividade no estúdio fotográfico" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2026-02-13 — FOTOGRAFIA SENAI/IMG-20260220-WA0020.jpg", "alt": "Alunos em roda durante uma aula prática" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2026-02-13 — FOTOGRAFIA SENAI/IMG-20260220-WA0021.jpg", "alt": "Alunos com câmeras em atividade de estúdio" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2026-02-13 — FOTOGRAFIA SENAI/IMG-20260224-WA0011.jpg", "alt": "Painel de comando de uma máquina em visita técnica" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2026-02-13 — FOTOGRAFIA SENAI/IMG-20260224-WA0015.jpg", "alt": "Máquina de corte e vinco em visita técnica" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2026-02-13 — FOTOGRAFIA SENAI/IMG-20260224-WA0020.jpg", "alt": "Placa de identificação de uma máquina industrial" },
+        { "base": "e_imagens", "origem": "2026/02/IMG-20260227-WA0029.jpeg", "alt": "Grupo de alunos e instrutor com câmeras em uma área de exposição" }
+      ]
+    },
+    {
+      "turma_slug": "turma-1-2025",
+      "turma_ano": 2025,
+      "slug": "turma-1-aulas",
+      "titulo": "Aulas e oficinas",
+      "curto": "Aulas e oficinas",
+      "tipo": "turma",
+      "badge": "Registros da turma",
+      "subtitulo": "Seleção de 12 imagens das aulas, da oficina e das visitas",
+      "fotos": [
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG-20250910-WA0036.jpeg", "alt": "Alunos e instrutor em atividade de estúdio com iluminação" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG-20250912-WA0044.jpg", "alt": "Sala de edição com alunos em frente aos computadores" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG-20250915-WA0034.jpg", "alt": "Estudante em uma estação de edição de imagens" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG-20250919-WA0016.jpg", "alt": "Sessão de estúdio com câmera em tripé e alunos" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG-20250919-WA0039.jpg", "alt": "Alunos com tripés e câmeras em atividade externa" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG-20250919-WA0049.jpg", "alt": "Estudante segurando uma câmera fotográfica em um estúdio" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG-20250929-WA0036.jpg", "alt": "Estudante editando imagens em um laboratório de informática" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG-20251003-WA0020.jpg", "alt": "Grupo de alunos e instrutores no Espaço Canon" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG-20251003-WA0032.jpg", "alt": "Equipamentos fotográficos em exposição no Espaço Canon" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG-20251004-WA0020.jpg", "alt": "Aula prática de estúdio com iluminação profissional" },
+        { "base": "onedrive", "origem": "04_Comunicacao_e_Marketing/Redes_sociais/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG_0296.JPG", "alt": "Alunos examinando cadernos durante a oficina no SENAI" },
+        { "base": "onedrive", "origem": "07_Eventos_por_Ano/2025-10-03 - FOTOGRAFIA SENAI/Fotos/IMG_0284.JPG", "alt": "Cadernos personalizados empilhados sobre uma mesa" }
+      ]
+    },
+    {
+      "turma_slug": "turma-1-2025",
+      "turma_ano": 2025,
+      "slug": "luiz-renato",
+      "titulo": "Luiz Renato Justo Daniel",
+      "curto": "Luiz Renato",
+      "tipo": "aluno",
+      "badge": "Fotógrafo(a)",
+      "subtitulo": "Seleção de 8 de 133 imagens da pasta individual",
+      "fotos": [
+        { "base": "onedrive", "origem": "07_Eventos_por_Ano/2025-08-08 — FOTOGRAFIA SENAI/Luiz Renato/1.JPG", "alt": "Fileira de impressoras offset em um parque gráfico" },
+        { "base": "onedrive", "origem": "07_Eventos_por_Ano/2025-08-08 — FOTOGRAFIA SENAI/Luiz Renato/13.JPG", "alt": "Equipamento de pré-impressão com painel e plataforma" },
+        { "base": "onedrive", "origem": "07_Eventos_por_Ano/2025-08-08 — FOTOGRAFIA SENAI/Luiz Renato/16.JPG", "alt": "Vista lateral de um equipamento de impressão" },
+        { "base": "onedrive", "origem": "07_Eventos_por_Ano/2025-08-08 — FOTOGRAFIA SENAI/Luiz Renato/IMG_0072.JPG", "alt": "Instrutor com câmera em tripé em uma sala de aula" },
+        { "base": "onedrive", "origem": "07_Eventos_por_Ano/2025-08-08 — FOTOGRAFIA SENAI/Luiz Renato/IMG_0073.JPG", "alt": "Retrato de um homem diante de uma projeção" },
+        { "base": "onedrive", "origem": "07_Eventos_por_Ano/2025-08-08 — FOTOGRAFIA SENAI/Luiz Renato/IMG_0078.JPG", "alt": "Sala de aula com mesas longas e pessoas ao fundo" },
+        { "base": "onedrive", "origem": "07_Eventos_por_Ano/2025-08-08 — FOTOGRAFIA SENAI/Luiz Renato/IMG_0097.JPG", "alt": "Escultura com a hashtag #Canonbr em uma área interna" },
+        { "base": "onedrive", "origem": "07_Eventos_por_Ano/2025-08-08 — FOTOGRAFIA SENAI/Luiz Renato/IMG_0100.JPG", "alt": "Painel com o logotipo Canon" }
+      ]
+    }
+  ]
+}

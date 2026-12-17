@@ -68,9 +68,9 @@ if ($parametros[0] === 'escala') {
     $og_image = "https://projetoame.org/img/ame2023.jpg";
     $og_url = "https://projetoame.org/encontro2027";
 } elseif (strtolower($parametros[0]) === 'fotografia') {
-    $titulo = "Fotografia Inclusiva — Portfólio da Turma SENAI 2026 | Projeto A.M.E.";
-    $og_title = "Fotografia Inclusiva — Portfólio da Turma SENAI 2026";
-    $og_description = "Portfólio do Curso de Fotografia Profissional da Faculdade SENAI Theobaldo de Nigris, turma 2026: seleção de imagens produzidas por alunos do Projeto A.M.E.";
+    $titulo = "Fotografia Inclusiva — Portfólio das Turmas SENAI 2025–2026 | Projeto A.M.E.";
+    $og_title = "Fotografia Inclusiva — Portfólio das Turmas SENAI 2025–2026";
+    $og_description = "Portfólio do Curso de Fotografia Profissional da Faculdade SENAI Theobaldo de Nigris: turmas de 2025 e 2026 do Projeto A.M.E., com registros de aulas, visitas técnicas e trabalhos dos alunos.";
     $og_image = "https://projetoame.org/img/portfolio/fotografia/2026/og-fotografia.jpg";
     $og_url = "https://projetoame.org/fotografia";
 }

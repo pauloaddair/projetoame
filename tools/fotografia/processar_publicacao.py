@@ -9,7 +9,8 @@
 #           + local/portfolio_fotografia/originais/<slug>/<fileId>.<ext>
 # Saida   : VPS/public_html/img/portfolio/fotografia/2026/<slug>/<slug>-NN.webp
 #           VPS/public_html/img/portfolio/fotografia/2026/<slug>/<slug>-NN-thumb.webp
-#           VPS/public_html/include/portfolio_fotografia.json
+#           local/portfolio_fotografia/portfolio_turma2.json (intermediario;
+#           o JSON final da pagina e gerado por montar_portfolio.py)
 
 import io
 import json
@@ -24,7 +25,7 @@ SELECAO = ROOT / "tools" / "fotografia" / "selecao.json"
 MANIFEST = BASE / "drive_manifest.json"
 ORIGINAIS = BASE / "originais"
 SAIDA = ROOT / "VPS" / "public_html" / "img" / "portfolio" / "fotografia" / "2026"
-JSON_SAIDA = ROOT / "VPS" / "public_html" / "include" / "portfolio_fotografia.json"
+JSON_SAIDA = ROOT / "local" / "portfolio_fotografia" / "portfolio_turma2.json"
 
 LADO_MAX = 1600
 LADO_MAX_THUMB = 700
@@ -120,7 +121,7 @@ def main():
 
     JSON_SAIDA.parent.mkdir(parents=True, exist_ok=True)
     JSON_SAIDA.write_text(json.dumps(publicacao, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Manifesto da pagina: {JSON_SAIDA.relative_to(ROOT)} ({total} fotos)")
+    print(f"Intermediario Turma 2: {JSON_SAIDA.relative_to(ROOT)} ({total} fotos)")
 
 
 if __name__ == "__main__":

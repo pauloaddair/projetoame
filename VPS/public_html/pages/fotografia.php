@@ -1,21 +1,47 @@
 <?php
-// pages/fotografia.php — Portfólio do Curso de Fotografia (Turma SENAI / Projeto A.M.E. 2026)
-// Conteúdo gerado por tools/fotografia/processar_publicacao.py a partir da seleção
-// curada em tools/fotografia/selecao.json (o Drive é apenas a origem/arquivo).
+// pages/fotografia.php — Portfólio do Curso de Fotografia (Turmas SENAI 2025–2026)
+// Manifesto final gerado por tools/fotografia/montar_portfolio.py:
+// galerias dos alunos (Drive) + galerias coletivas/Turma 1 (OneDrive/E:).
 $raiz = $GLOBALS['app_web_root'] ?? '/';
 
 $manifesto = __DIR__ . '/../include/portfolio_fotografia.json';
 $dados = is_readable($manifesto) ? json_decode(file_get_contents($manifesto), true) : null;
+$turmas = ($dados && !empty($dados['turmas'])) ? $dados['turmas'] : [];
 
-$img_base = $raiz . 'img/portfolio/fotografia/2026/';
 $contato_url = 'https://projetoame.org/home/contato/';
 
-$total_fotos = 0;
-if ($dados && !empty($dados['alunos'])) {
-    foreach ($dados['alunos'] as $aluno_conta) {
-        $total_fotos += count($aluno_conta['fotos']);
+if (!function_exists('fotografia_e')) {
+    function fotografia_e($valor)
+    {
+        return htmlspecialchars((string)$valor, ENT_QUOTES, 'UTF-8');
     }
 }
+
+$total_fotos = 0;
+$total_galerias = 0;
+$anos = [];
+foreach ($turmas as $turma_contagem) {
+    if (!empty($turma_contagem['ano'])) {
+        $anos[] = (int)$turma_contagem['ano'];
+    }
+    foreach (($turma_contagem['galerias'] ?? []) as $galeria_contagem) {
+        $total_fotos += count($galeria_contagem['fotos'] ?? []);
+        $total_galerias++;
+    }
+}
+$anos = array_values(array_unique($anos));
+sort($anos);
+if (count($anos) > 1) {
+    $anos_para_lista = $anos;
+    $ultimo_ano = array_pop($anos_para_lista);
+    $anos_lista = implode(', ', $anos_para_lista) . ' e ' . $ultimo_ano;
+} else {
+    $anos_lista = (string)($anos[0] ?? '');
+}
+
+$curso = $dados['curso'] ?? 'Fotografia Profissional';
+$instituicao = $dados['instituicao'] ?? 'Faculdade SENAI Theobaldo de Nigris';
+$total_turmas = count($turmas);
 ?>
 <?php include_once __DIR__ . '/../include/nav.php'; ?>
 
@@ -45,6 +71,16 @@ if ($dados && !empty($dados['alunos'])) {
     transition: all .2s ease;
 }
 .fotografia-pulo a:hover { background: #173b6c; border-color: #173b6c; color: #fff; }
+.fotografia-turma { padding-top: 1.5rem; }
+.fotografia-turma + .fotografia-turma {
+    border-top: 3px solid #dfe6ee;
+    margin-top: 2.5rem;
+    padding-top: 3rem;
+}
+.fotografia-turma-cabecalho {
+    border-left: 5px solid #173b6c;
+    padding-left: 1.2rem;
+}
 .fotografia-secao { scroll-margin-top: 84px; }
 .fotografia-secao + .fotografia-secao { border-top: 1px solid #e7ebf0; padding-top: 2.5rem; }
 .fotografia-galeria {
@@ -79,6 +115,7 @@ if ($dados && !empty($dados['alunos'])) {
     display: flex; align-items: center; justify-content: center;
     font-weight: 700; font-size: 1.25rem; flex: 0 0 52px;
 }
+.fotografia-avatar i { font-size: 1.1rem; }
 .fotografia-cta { background: #f4f7fb; border-radius: 20px; }
 .fotografia-aviso { font-size: .86rem; color: #6b7280; }
 .fotografia-lightbox {
@@ -126,22 +163,23 @@ if ($dados && !empty($dados['alunos'])) {
             <span class="badge badge-warning text-dark px-3 py-2 mb-3">Fotografia Inclusiva</span>
             <h1 class="display-4 font-weight-bold mb-3">Um olhar que também é conquista</h1>
             <p class="lead mb-4" style="max-width: 780px;">
-                Portfólio do <strong>Curso de Fotografia Profissional</strong> da Faculdade SENAI Theobaldo de Nigris,
-                realizado em parceria com o Projeto A.M.E. em 2026. Retratos, luz, composição e narrativa
-                produzidos por quem está aprendendo a enxergar o mundo com mais cuidado.
+                Portfólio do <strong>Curso de <?php echo fotografia_e($curso); ?></strong> da
+                <?php echo fotografia_e($instituicao); ?>, realizado em parceria com o Projeto A.M.E.
+                <?php if ($anos_lista): ?>nas turmas de <?php echo fotografia_e($anos_lista); ?>.<?php endif; ?>
+                Retratos, luz, composição e narrativa produzidos por quem está aprendendo a enxergar o mundo com mais cuidado.
             </p>
             <div class="row fotografia-numeros pt-4">
                 <div class="col-4 col-md-3 mb-3">
-                    <div class="numero"><?php echo $dados ? count($dados['alunos']) : 4; ?></div>
-                    <div class="rotulo">Fotógrafos</div>
+                    <div class="numero"><?php echo $total_turmas; ?></div>
+                    <div class="rotulo">Turmas</div>
                 </div>
                 <div class="col-4 col-md-3 mb-3">
-                    <div class="numero"><?php echo $total_fotos ?: 32; ?></div>
+                    <div class="numero"><?php echo $total_fotos; ?></div>
                     <div class="rotulo">Imagens selecionadas</div>
                 </div>
                 <div class="col-4 col-md-3 mb-3">
-                    <div class="numero"><?php echo $dados ? (int)$dados['ano'] : 2026; ?></div>
-                    <div class="rotulo">Turma SENAI · AME</div>
+                    <div class="numero"><?php echo $total_galerias; ?></div>
+                    <div class="rotulo">Galerias</div>
                 </div>
             </div>
         </div>
@@ -153,8 +191,8 @@ if ($dados && !empty($dados['alunos'])) {
                 <h2 class="font-weight-bold mb-3">Fotografia como formação e trabalho</h2>
                 <p>
                     Durante as aulas, os alunos praticaram retrato, fotometria, enquadramento e edição —
-                    dentro da sala de aula e nos espaços da faculdade. As imagens desta página são uma
-                    seleção do trabalho produzido por cada um, a partir das pastas que organizaram no Drive da turma.
+                    dentro da sala de aula e nos espaços da faculdade. As galerias desta página reúnem
+                    portfólios individuais e registros coletivos dessas atividades.
                 </p>
                 <p class="mb-0">
                     O Projeto A.M.E. acredita que capacitar é abrir caminho: o que começa como exercício de
@@ -166,52 +204,72 @@ if ($dados && !empty($dados['alunos'])) {
                 <div class="card border-0 shadow-sm rounded-lg">
                     <div class="card-body">
                         <h6 class="text-uppercase text-muted font-weight-bold small mb-3">Sobre o curso</h6>
-                        <p class="mb-2"><i class="fas fa-camera mr-2 text-primary"></i><strong>Curso:</strong> Fotografia Profissional</p>
-                        <p class="mb-2"><i class="fas fa-university mr-2 text-primary"></i><strong>Instituição:</strong> Faculdade SENAI Theobaldo de Nigris</p>
-                        <p class="mb-2"><i class="fas fa-users mr-2 text-primary"></i><strong>Turma:</strong> SENAI-ProjetoAME 2026</p>
-                        <p class="mb-0"><i class="fas fa-images mr-2 text-primary"></i><strong>Seleção:</strong> <?php echo $total_fotos ?: 32; ?> imagens de <?php echo $dados ? count($dados['alunos']) : 4; ?> alunos</p>
+                        <p class="mb-2"><i class="fas fa-camera mr-2 text-primary"></i><strong>Curso:</strong> <?php echo fotografia_e($curso); ?></p>
+                        <p class="mb-2"><i class="fas fa-university mr-2 text-primary"></i><strong>Instituição:</strong> <?php echo fotografia_e($instituicao); ?></p>
+                        <p class="mb-2"><i class="fas fa-users mr-2 text-primary"></i><strong>Turmas:</strong> <?php echo fotografia_e($anos_lista ?: '—'); ?></p>
+                        <p class="mb-0"><i class="fas fa-images mr-2 text-primary"></i><strong>Seleção:</strong> <?php echo $total_fotos; ?> imagens em <?php echo $total_galerias; ?> galerias</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <?php if ($dados && !empty($dados['alunos'])): ?>
+    <?php if (!empty($turmas)): ?>
     <section class="container mb-5">
         <div class="text-center fotografia-pulo">
-            <span class="text-muted small d-block mb-2">Ir para a galeria de</span>
-            <?php foreach ($dados['alunos'] as $aluno): ?>
-                <a href="#<?php echo htmlspecialchars($aluno['slug']); ?>"><?php echo htmlspecialchars($aluno['nome_curto']); ?></a>
+            <span class="text-muted small d-block mb-3">Navegue por turma e galeria</span>
+            <?php foreach ($turmas as $turma_pulo): ?>
+            <div class="mb-2">
+                <span class="d-block text-uppercase small font-weight-bold text-muted mb-1">
+                    <?php echo fotografia_e(($turma_pulo['rotulo'] ?? 'Turma') . ' · ' . (int)($turma_pulo['ano'] ?? 0)); ?>
+                </span>
+                <?php foreach (($turma_pulo['galerias'] ?? []) as $galeria_pulo): ?>
+                    <a href="#<?php echo fotografia_e($galeria_pulo['slug'] ?? ''); ?>"><?php echo fotografia_e($galeria_pulo['curto'] ?? $galeria_pulo['titulo'] ?? 'Galeria'); ?></a>
+                <?php endforeach; ?>
+            </div>
             <?php endforeach; ?>
         </div>
     </section>
 
-    <section class="container pb-4">
-        <?php $posicao = 0; foreach ($dados['alunos'] as $aluno): $posicao++; ?>
-        <article id="<?php echo htmlspecialchars($aluno['slug']); ?>" class="fotografia-secao mb-5">
-            <div class="d-flex align-items-center justify-content-between flex-wrap mb-3">
-                <div class="d-flex align-items-center mb-2 mb-md-0">
-                    <div class="fotografia-avatar mr-3"><?php echo htmlspecialchars(substr($aluno['nome'], 0, 1)); ?></div>
-                    <div>
-                        <span class="badge badge-light border text-muted mb-1">Fotógrafo(a) · 0<?php echo $posicao; ?></span>
-                        <h2 class="h3 font-weight-bold mb-0"><?php echo htmlspecialchars($aluno['nome']); ?></h2>
-                        <small class="text-muted">
-                            Seleção de <?php echo count($aluno['fotos']); ?>
-                            <?php echo (!empty($aluno['total_pasta'])) ? 'de ' . (int)$aluno['total_pasta'] . ' imagens da pasta do aluno' : 'imagens'; ?>
-                        </small>
-                    </div>
+    <?php foreach ($turmas as $turma): $img_base = $raiz . 'img/portfolio/fotografia/' . (int)($turma['ano'] ?? 0) . '/'; ?>
+    <section class="container fotografia-turma" id="<?php echo fotografia_e($turma['slug'] ?? ''); ?>">
+        <div class="fotografia-turma-cabecalho mb-4">
+            <span class="badge badge-warning text-dark px-3 py-2 mb-2"><?php echo fotografia_e($turma['rotulo'] ?? 'Turma'); ?></span>
+            <h2 class="display-5 font-weight-bold mb-2">
+                <?php echo fotografia_e($turma['rotulo'] ?? 'Turma'); ?>
+                <span class="text-muted">· <?php echo (int)($turma['ano'] ?? 0); ?></span>
+            </h2>
+            <p class="text-muted mb-0" style="max-width: 860px;"><?php echo fotografia_e($turma['resumo'] ?? ''); ?></p>
+        </div>
+
+        <?php foreach (($turma['galerias'] ?? []) as $galeria): ?>
+        <article id="<?php echo fotografia_e($galeria['slug'] ?? ''); ?>" class="fotografia-secao mb-5">
+            <div class="d-flex align-items-center mb-3">
+                <div class="fotografia-avatar mr-3">
+                    <?php if (($galeria['tipo'] ?? '') === 'aluno'): ?>
+                        <?php echo fotografia_e(substr($galeria['titulo'] ?? '?', 0, 1)); ?>
+                    <?php else: ?>
+                        <i class="fas fa-users"></i>
+                    <?php endif; ?>
+                </div>
+                <div>
+                    <span class="badge badge-light border text-muted mb-1"><?php echo fotografia_e($galeria['badge'] ?? 'Galeria'); ?></span>
+                    <h3 class="h4 font-weight-bold mb-0"><?php echo fotografia_e($galeria['titulo'] ?? ''); ?></h3>
+                    <?php if (!empty($galeria['subtitulo'])): ?>
+                        <small class="text-muted"><?php echo fotografia_e($galeria['subtitulo']); ?></small>
+                    <?php endif; ?>
                 </div>
             </div>
 
             <div class="fotografia-galeria">
-                <?php foreach ($aluno['fotos'] as $foto): ?>
+                <?php foreach (($galeria['fotos'] ?? []) as $foto): ?>
                 <a class="fotografia-foto"
-                   href="<?php echo htmlspecialchars($img_base . $foto['arquivo']); ?>"
-                   data-alt="<?php echo htmlspecialchars($foto['alt']); ?>">
-                    <img src="<?php echo htmlspecialchars($img_base . $foto['thumb']); ?>"
-                         alt="<?php echo htmlspecialchars($foto['alt']); ?>"
-                         width="<?php echo (int)$foto['thumb_largura']; ?>"
-                         height="<?php echo (int)$foto['thumb_altura']; ?>"
+                   href="<?php echo fotografia_e($img_base . ($foto['arquivo'] ?? '')); ?>"
+                   data-alt="<?php echo fotografia_e($foto['alt'] ?? ''); ?>">
+                    <img src="<?php echo fotografia_e($img_base . ($foto['thumb'] ?? '')); ?>"
+                         alt="<?php echo fotografia_e($foto['alt'] ?? ''); ?>"
+                         width="<?php echo (int)($foto['thumb_largura'] ?? 0); ?>"
+                         height="<?php echo (int)($foto['thumb_altura'] ?? 0); ?>"
                          loading="lazy" decoding="async">
                 </a>
                 <?php endforeach; ?>
@@ -219,6 +277,7 @@ if ($dados && !empty($dados['alunos'])) {
         </article>
         <?php endforeach; ?>
     </section>
+    <?php endforeach; ?>
     <?php else: ?>
     <section class="container py-5">
         <div class="alert alert-warning rounded-lg">O portfólio está sendo atualizado. Volte em breve.</div>
@@ -236,16 +295,16 @@ if ($dados && !empty($dados['alunos'])) {
                     </p>
                 </div>
                 <div class="col-lg-4 text-lg-right">
-                    <a href="<?php echo htmlspecialchars($contato_url); ?>" class="btn btn-primary rounded-pill px-4">
+                    <a href="<?php echo fotografia_e($contato_url); ?>" class="btn btn-primary rounded-pill px-4">
                         <i class="fas fa-envelope mr-1"></i> Fale com o Projeto A.M.E.
                     </a>
                 </div>
             </div>
         </div>
         <p class="fotografia-aviso mt-3 mb-0">
-            As imagens desta página foram produzidas durante as aulas do curso. Se você aparece em alguma
+            As imagens desta página foram registradas durante as aulas e visitas do curso. Se você aparece em alguma
             fotografia e deseja solicitar a remoção ou a correção de crédito,
-            <a href="<?php echo htmlspecialchars($contato_url); ?>">fale com a equipe do Projeto A.M.E.</a>
+            <a href="<?php echo fotografia_e($contato_url); ?>">fale com a equipe do Projeto A.M.E.</a>
         </p>
     </section>
 </main>
