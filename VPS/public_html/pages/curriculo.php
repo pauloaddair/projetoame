@@ -481,6 +481,11 @@ $result_candidatos = mysqli_query($conexao, $query_candidatos);
                               <i class="fas fa-university mr-1"></i><?php echo htmlspecialchars($instituicao); ?>
                               <?php if (!empty($esp['turma'])): ?> &bull; <strong><?php echo htmlspecialchars($esp['turma']); ?></strong><?php endif; ?>
                             </small>
+                            <?php if ($esp['especialidade'] === 'FOTOGRAFIA'): ?>
+                              <a href="<?php echo $app_web_root; ?>fotografia" class="d-inline-block small font-weight-bold mt-1">
+                                <i class="fas fa-camera-retro mr-1"></i>Ver portfólio da turma SENAI 2026
+                              </a>
+                            <?php endif; ?>
                           </div>
                         </div>
                       </div>

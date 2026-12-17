@@ -1,0 +1,77 @@
+{
+  "curso": "Fotografia Profissional",
+  "instituicao": "Faculdade SENAI Theobaldo de Nigris",
+  "turma": "Turma SENAI-ProjetoAME-Fotografia-2026",
+  "ano": 2026,
+  "drive_folder": "https://drive.google.com/drive/folders/1FiITuDj-dQW9PrykG-hAMXck_X271ArW",
+  "alunos": [
+    {
+      "slug": "carolina-kanashiro",
+      "nome": "Carolina Kanashiro Silva",
+      "nome_curto": "Carolina",
+      "candidato_id": 104,
+      "folderId": "1_R9IZts9szwTAaXxBU6tOgFNFxfh-mwo",
+      "fotos": [
+        { "indice": 1,  "fileId": "1ICKUohN17N4CweZ9W0A-14xfZNR4MXqd", "arquivo": "IMG_1678.JPG", "alt": "Retrato de um rapaz segurando uma câmera fotográfica diante de um fundo preto" },
+        { "indice": 8,  "fileId": "1e1dxL8BGhz2iL1O7uQtBlqXQJahT_oEi", "arquivo": "IMG_3517.JPG", "alt": "Pessoa sentada em um banco à frente de uma parede azul com o logotipo do SENAI" },
+        { "indice": 9,  "fileId": "12anLOmjuzz26ilHbZ7Fhl-H__yYrhn2e",   "arquivo": "IMG_4512.jpg", "alt": "Pessoa empurrando uma lixeira azul em uma via de estacionamento" },
+        { "indice": 12, "fileId": "1aSDlcRq3pmepmErMK7bilWkqBlI6z9fF",   "arquivo": "IMG_4532.jpg", "alt": "Duas pessoas posando ao lado de uma Kombi vermelha e branca" },
+        { "indice": 14, "fileId": "15WNyrZQXl7LzhJ_B55S3N5nY-2o6IAAj",   "arquivo": "IMG_4562.jpg", "alt": "Três pessoas sentadas em um banco de jardim, olhando juntas para uma câmera" },
+        { "indice": 19, "fileId": "133Y2yonvpvEK7_C18Aj71rODFg4vKMf9",   "arquivo": "IMG_9752.JPG", "alt": "Retrato de corpo inteiro de um homem em um espaço interno com paredes de vidro" },
+        { "indice": 23, "fileId": "1yCRlMAY5eW_lIpDAKU4ymVU1T2BCO_yV",   "arquivo": "IMG_9892.JPG", "alt": "Pessoa fotografando ao lado da escultura com a palavra #Canon" },
+        { "indice": 24, "fileId": "1Dlvot7R_5wwn2gScYYJrZRY66wcrzV0n",   "arquivo": "IMG_9993.JPG", "alt": "Retrato de um rapaz com câmera pendurada no pescoço em área externa" }
+      ]
+    },
+    {
+      "slug": "gustavo-caiado",
+      "nome": "Gustavo Henrique Albuquerque Caiado",
+      "nome_curto": "Gustavo",
+      "candidato_id": 71,
+      "folderId": "1mDSbVrZxBtsoEOe-OR_AAeSJiwZ6WreT",
+      "fotos": [
+        { "indice": 2,  "fileId": "1r0q3viTsGY_hUMf5fz1YTC7fo7XjDd4e", "arquivo": "IMG_1692.JPG", "alt": "Retrato de dois homens sorrindo diante de um painel escuro" },
+        { "indice": 3,  "fileId": "1ckkJtS8bxMyLjjoKvWuWUUFikc6DpO3O", "arquivo": "IMG_1857.JPG", "alt": "Retrato de um homem de braços cruzados com uniforme escuro" },
+        { "indice": 4,  "fileId": "1mMaQmQeFnF2pI53VRoDGlz9ashs8i5C0", "arquivo": "IMG_1866.JPG", "alt": "Pessoa com câmera fotografando diante de uma parede vermelha com as marcas SENAI e Adobe" },
+        { "indice": 8,  "fileId": "1RH15Pmmu0AA4iFRwdyrDIaELT_segW5x", "arquivo": "IMG_4789.JPG", "alt": "Placa de trânsito de pedestre ao lado de uma árvore e de uma fachada colorida" },
+        { "indice": 18, "fileId": "1rRqhx2x4QIE6pAAoIttxEFLNe43eSTsy", "arquivo": "IMG_4840.JPG", "alt": "Flor vermelha de hortênsia em meio a folhas verdes" },
+        { "indice": 22, "fileId": "15YPF1nuDCwWk-yv8R0X9GA7fQw3FVQsv", "arquivo": "IMG_4870.JPG", "alt": "Duas pessoas sentadas em um banco, fazendo sinal de positivo" },
+        { "indice": 27, "fileId": "12knxh1ZwU5a874nuzKXTeVaq9kKIEC6K", "arquivo": "IMG_9356.JPG", "alt": "Cartazes com imagens de alimentos expostos em um painel" },
+        { "indice": 28, "fileId": "1uSZUNZxAKilWnb8GI6DQ9SNOWKUQmglM", "arquivo": "IMG_9581.JPG", "alt": "Tabuleiro de xadrez com peças sobre uma mesa clara" }
+      ]
+    },
+    {
+      "slug": "lucas-antongiovanni",
+      "nome": "Lucas Andrade Antongiovanni",
+      "nome_curto": "Lucas",
+      "candidato_id": 231,
+      "folderId": "1cU5BqjvP8y63-uWWbR0Sh06Qo8s9914m",
+      "fotos": [
+        { "indice": 6,  "fileId": "17L_gjHgRZ70tnnEG8vF62ObLVBkORMgR", "arquivo": "IMG_1492.JPG", "alt": "Flores cor-de-rosa em um jardim" },
+        { "indice": 9,  "fileId": "1G8ZWcogWeKlwjuBfQZPdpNNLvX_ie6lU", "arquivo": "IMG_1512.JPG", "alt": "Rapaz de óculos e camiseta vermelha fazendo sinal de positivo em uma sala com projetor" },
+        { "indice": 12, "fileId": "1KlRgd4aS3dy84VVCecsE62RnQ1fTQEhF", "arquivo": "IMG_4179.JPG", "alt": "Pessoa com uma folha cobrindo o rosto, diante de uma cerca esportiva" },
+        { "indice": 13, "fileId": "1jqoIWOyppHtywRbjfS5-EPc09JtnaIfb", "arquivo": "IMG_4191.JPG", "alt": "Homem fazendo sinal de positivo ao lado de um busto e de uma bandeira do Brasil" },
+        { "indice": 19, "fileId": "1-c3F6ZhAh4nFTnxnVk_KZgAIEnS9D4TE", "arquivo": "IMG_5400.JPG", "alt": "Rapaz sentado de perfil em uma sala de aula" },
+        { "indice": 22, "fileId": "1sZtiGaqlb2-Zwml66xUVoVmyloE_UeuF", "arquivo": "IMG_5435.JPG", "alt": "Pintura de um pássaro em um muro colorido" },
+        { "indice": 34, "fileId": "1PXMRoB7IHufSo5z3Cq8fPii-JDOONJzr", "arquivo": "IMG_6152.JPG", "alt": "Mulher posando de corpo inteiro em uma calçada" },
+        { "indice": 47, "fileId": "1pnvChmamv1RAL1l7-VZ01fUZHHJoVC3I", "arquivo": "IMG_9741.JPG", "alt": "Retrato de um rapaz em pé diante de um fundo escuro" }
+      ]
+    },
+    {
+      "slug": "patrick-gibim",
+      "nome": "Patrick Romano Gibim",
+      "nome_curto": "Patrick",
+      "candidato_id": 234,
+      "folderId": "18xcXsFDG3Wk2YDL8yOgPDGqFyDXJc5LN",
+      "fotos": [
+        { "indice": 4,  "fileId": "1NhylV9Mze1Xx2IFbUsJ9AkJ2XyOkcM88", "arquivo": "IMG_1771.JPG", "alt": "Retrato de um homem de camisa azul em uma área interna" },
+        { "indice": 6,  "fileId": "1uUaJrFoqhc754NytkqaS8YEwecr5fsV0", "arquivo": "IMG_4169.JPG", "alt": "Retrato sorridente de uma mulher usando óculos" },
+        { "indice": 8,  "fileId": "1Icnzlzz1Xv-XBCR9VPTnLtGJHgtkgDSo", "arquivo": "IMG_4189.JPG", "alt": "Close de um homem de óculos dentro de um carro" },
+        { "indice": 17, "fileId": "1vWr6OJLR0alinXRNb45B6pWGsWbTTYM9", "arquivo": "IMG_4462.JPG", "alt": "Retrato de um homem segurando uma câmera fotográfica" },
+        { "indice": 24, "fileId": "1lh9pe0sJ_gpALSje4nApquxoZ2nxQewY", "arquivo": "IMG_4480.JPG", "alt": "Fachada da Faculdade SENAI Theobaldo de Nigris" },
+        { "indice": 28, "fileId": "1uj-uTBR2g3MO83U3wWE948OhZEm7Evcf", "arquivo": "IMG_9601.JPG", "alt": "Caixa de quebra-cabeça sobre uma mesa" },
+        { "indice": 35, "fileId": "17GUc1eUnf6Q5WJWFyJaAn8tGavWzLfuC", "arquivo": "IMG_9618.JPG", "alt": "Rapaz de mochila em pé diante de uma parede de vidro" },
+        { "indice": 41, "fileId": "1bcTd7BqbiSFoGRodNk1t4lAvgZkShNnr", "arquivo": "IMG_9753.JPG", "alt": "Mulher apoiada em uma bancada, sorrindo" }
+      ]
+    }
+  ]
+}

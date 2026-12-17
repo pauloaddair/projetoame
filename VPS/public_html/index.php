@@ -67,6 +67,12 @@ if ($parametros[0] === 'escala') {
     $og_description = "Auditório Max Schrappe (UNISENAI Theobaldo de Nigris, SP) • 9h00 às 18h30 • 4 painéis, Entrega dos Certificados 2026, Lançamento 'Eu Sou Feliz' e Happy Hour AME DJs. Inscrições gratuitas (90 vagas).";
     $og_image = "https://projetoame.org/img/ame2023.jpg";
     $og_url = "https://projetoame.org/encontro2027";
+} elseif (strtolower($parametros[0]) === 'fotografia') {
+    $titulo = "Fotografia Inclusiva — Portfólio da Turma SENAI 2026 | Projeto A.M.E.";
+    $og_title = "Fotografia Inclusiva — Portfólio da Turma SENAI 2026";
+    $og_description = "Portfólio do Curso de Fotografia Profissional da Faculdade SENAI Theobaldo de Nigris, turma 2026: seleção de imagens produzidas por alunos do Projeto A.M.E.";
+    $og_image = "https://projetoame.org/img/portfolio/fotografia/2026/og-fotografia.jpg";
+    $og_url = "https://projetoame.org/fotografia";
 }
 
 $rota_limpa = preg_replace('/[^a-zA-Z0-9_\-]/', '', $parametros[0]);

@@ -225,6 +225,26 @@ $res_recentes = mysqli_query($conexao, $query_recentes);
         </div>
       </div>
       
+      <!-- Fotografia Inclusiva -->
+      <div class="row mb-4 wow fadeIn">
+        <div class="col-md-12">
+          <div class="card" style="border-radius: 12px; background: linear-gradient(135deg, #0b1e36 0%, #173b6c 100%); color: #fff;">
+            <div class="card-body p-4 d-flex align-items-center justify-content-between flex-wrap">
+              <div class="pr-3">
+                <h5 class="font-weight-bold mb-1"><i class="fas fa-camera mr-2"></i>Fotografia Inclusiva</h5>
+                <p class="mb-0" style="opacity: .85;">
+                  Formação em Fotografia Profissional em parceria com a Faculdade SENAI Theobaldo de Nigris.
+                  Veja o portfólio da turma 2026.
+                </p>
+              </div>
+              <a href="<?php echo $GLOBALS['app_web_root']; ?>fotografia" class="btn btn-warning rounded-pill px-4 mt-3 mt-md-0 font-weight-bold">
+                Ver portfólio ➔
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Botões de Ação CTA (Cafezinho e Contacte-me) -->
       <div class="row mb-4 wow fadeIn">
         <div class="col-md-12">

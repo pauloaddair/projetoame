@@ -1,0 +1,332 @@
+{
+  "curso": "Fotografia Profissional",
+  "instituicao": "Faculdade SENAI Theobaldo de Nigris",
+  "turma": "Turma SENAI-ProjetoAME-Fotografia-2026",
+  "ano": 2026,
+  "alunos": [
+    {
+      "slug": "carolina-kanashiro",
+      "nome": "Carolina Kanashiro Silva",
+      "nome_curto": "Carolina",
+      "candidato_id": 104,
+      "total_pasta": 24,
+      "fotos": [
+        {
+          "arquivo": "carolina-kanashiro/carolina-kanashiro-01.webp",
+          "thumb": "carolina-kanashiro/carolina-kanashiro-01-thumb.webp",
+          "alt": "Retrato de um rapaz segurando uma câmera fotográfica diante de um fundo preto",
+          "largura": 1067,
+          "altura": 1600,
+          "thumb_largura": 467,
+          "thumb_altura": 700
+        },
+        {
+          "arquivo": "carolina-kanashiro/carolina-kanashiro-02.webp",
+          "thumb": "carolina-kanashiro/carolina-kanashiro-02-thumb.webp",
+          "alt": "Pessoa sentada em um banco à frente de uma parede azul com o logotipo do SENAI",
+          "largura": 1067,
+          "altura": 1600,
+          "thumb_largura": 467,
+          "thumb_altura": 700
+        },
+        {
+          "arquivo": "carolina-kanashiro/carolina-kanashiro-03.webp",
+          "thumb": "carolina-kanashiro/carolina-kanashiro-03-thumb.webp",
+          "alt": "Pessoa empurrando uma lixeira azul em uma via de estacionamento",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "carolina-kanashiro/carolina-kanashiro-04.webp",
+          "thumb": "carolina-kanashiro/carolina-kanashiro-04-thumb.webp",
+          "alt": "Duas pessoas posando ao lado de uma Kombi vermelha e branca",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "carolina-kanashiro/carolina-kanashiro-05.webp",
+          "thumb": "carolina-kanashiro/carolina-kanashiro-05-thumb.webp",
+          "alt": "Três pessoas sentadas em um banco de jardim, olhando juntas para uma câmera",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "carolina-kanashiro/carolina-kanashiro-06.webp",
+          "thumb": "carolina-kanashiro/carolina-kanashiro-06-thumb.webp",
+          "alt": "Retrato de corpo inteiro de um homem em um espaço interno com paredes de vidro",
+          "largura": 1067,
+          "altura": 1600,
+          "thumb_largura": 467,
+          "thumb_altura": 700
+        },
+        {
+          "arquivo": "carolina-kanashiro/carolina-kanashiro-07.webp",
+          "thumb": "carolina-kanashiro/carolina-kanashiro-07-thumb.webp",
+          "alt": "Pessoa fotografando ao lado da escultura com a palavra #Canon",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "carolina-kanashiro/carolina-kanashiro-08.webp",
+          "thumb": "carolina-kanashiro/carolina-kanashiro-08-thumb.webp",
+          "alt": "Retrato de um rapaz com câmera pendurada no pescoço em área externa",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        }
+      ]
+    },
+    {
+      "slug": "gustavo-caiado",
+      "nome": "Gustavo Henrique Albuquerque Caiado",
+      "nome_curto": "Gustavo",
+      "candidato_id": 71,
+      "total_pasta": 30,
+      "fotos": [
+        {
+          "arquivo": "gustavo-caiado/gustavo-caiado-01.webp",
+          "thumb": "gustavo-caiado/gustavo-caiado-01-thumb.webp",
+          "alt": "Retrato de dois homens sorrindo diante de um painel escuro",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "gustavo-caiado/gustavo-caiado-02.webp",
+          "thumb": "gustavo-caiado/gustavo-caiado-02-thumb.webp",
+          "alt": "Retrato de um homem de braços cruzados com uniforme escuro",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "gustavo-caiado/gustavo-caiado-03.webp",
+          "thumb": "gustavo-caiado/gustavo-caiado-03-thumb.webp",
+          "alt": "Pessoa com câmera fotografando diante de uma parede vermelha com as marcas SENAI e Adobe",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "gustavo-caiado/gustavo-caiado-04.webp",
+          "thumb": "gustavo-caiado/gustavo-caiado-04-thumb.webp",
+          "alt": "Placa de trânsito de pedestre ao lado de uma árvore e de uma fachada colorida",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "gustavo-caiado/gustavo-caiado-05.webp",
+          "thumb": "gustavo-caiado/gustavo-caiado-05-thumb.webp",
+          "alt": "Flor vermelha de hortênsia em meio a folhas verdes",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "gustavo-caiado/gustavo-caiado-06.webp",
+          "thumb": "gustavo-caiado/gustavo-caiado-06-thumb.webp",
+          "alt": "Duas pessoas sentadas em um banco, fazendo sinal de positivo",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "gustavo-caiado/gustavo-caiado-07.webp",
+          "thumb": "gustavo-caiado/gustavo-caiado-07-thumb.webp",
+          "alt": "Cartazes com imagens de alimentos expostos em um painel",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "gustavo-caiado/gustavo-caiado-08.webp",
+          "thumb": "gustavo-caiado/gustavo-caiado-08-thumb.webp",
+          "alt": "Tabuleiro de xadrez com peças sobre uma mesa clara",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        }
+      ]
+    },
+    {
+      "slug": "lucas-antongiovanni",
+      "nome": "Lucas Andrade Antongiovanni",
+      "nome_curto": "Lucas",
+      "candidato_id": 231,
+      "total_pasta": 48,
+      "fotos": [
+        {
+          "arquivo": "lucas-antongiovanni/lucas-antongiovanni-01.webp",
+          "thumb": "lucas-antongiovanni/lucas-antongiovanni-01-thumb.webp",
+          "alt": "Flores cor-de-rosa em um jardim",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "lucas-antongiovanni/lucas-antongiovanni-02.webp",
+          "thumb": "lucas-antongiovanni/lucas-antongiovanni-02-thumb.webp",
+          "alt": "Rapaz de óculos e camiseta vermelha fazendo sinal de positivo em uma sala com projetor",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "lucas-antongiovanni/lucas-antongiovanni-03.webp",
+          "thumb": "lucas-antongiovanni/lucas-antongiovanni-03-thumb.webp",
+          "alt": "Pessoa com uma folha cobrindo o rosto, diante de uma cerca esportiva",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "lucas-antongiovanni/lucas-antongiovanni-04.webp",
+          "thumb": "lucas-antongiovanni/lucas-antongiovanni-04-thumb.webp",
+          "alt": "Homem fazendo sinal de positivo ao lado de um busto e de uma bandeira do Brasil",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "lucas-antongiovanni/lucas-antongiovanni-05.webp",
+          "thumb": "lucas-antongiovanni/lucas-antongiovanni-05-thumb.webp",
+          "alt": "Rapaz sentado de perfil em uma sala de aula",
+          "largura": 1067,
+          "altura": 1600,
+          "thumb_largura": 467,
+          "thumb_altura": 700
+        },
+        {
+          "arquivo": "lucas-antongiovanni/lucas-antongiovanni-06.webp",
+          "thumb": "lucas-antongiovanni/lucas-antongiovanni-06-thumb.webp",
+          "alt": "Pintura de um pássaro em um muro colorido",
+          "largura": 1067,
+          "altura": 1600,
+          "thumb_largura": 467,
+          "thumb_altura": 700
+        },
+        {
+          "arquivo": "lucas-antongiovanni/lucas-antongiovanni-07.webp",
+          "thumb": "lucas-antongiovanni/lucas-antongiovanni-07-thumb.webp",
+          "alt": "Mulher posando de corpo inteiro em uma calçada",
+          "largura": 1067,
+          "altura": 1600,
+          "thumb_largura": 467,
+          "thumb_altura": 700
+        },
+        {
+          "arquivo": "lucas-antongiovanni/lucas-antongiovanni-08.webp",
+          "thumb": "lucas-antongiovanni/lucas-antongiovanni-08-thumb.webp",
+          "alt": "Retrato de um rapaz em pé diante de um fundo escuro",
+          "largura": 1067,
+          "altura": 1600,
+          "thumb_largura": 467,
+          "thumb_altura": 700
+        }
+      ]
+    },
+    {
+      "slug": "patrick-gibim",
+      "nome": "Patrick Romano Gibim",
+      "nome_curto": "Patrick",
+      "candidato_id": 234,
+      "total_pasta": 41,
+      "fotos": [
+        {
+          "arquivo": "patrick-gibim/patrick-gibim-01.webp",
+          "thumb": "patrick-gibim/patrick-gibim-01-thumb.webp",
+          "alt": "Retrato de um homem de camisa azul em uma área interna",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "patrick-gibim/patrick-gibim-02.webp",
+          "thumb": "patrick-gibim/patrick-gibim-02-thumb.webp",
+          "alt": "Retrato sorridente de uma mulher usando óculos",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "patrick-gibim/patrick-gibim-03.webp",
+          "thumb": "patrick-gibim/patrick-gibim-03-thumb.webp",
+          "alt": "Close de um homem de óculos dentro de um carro",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "patrick-gibim/patrick-gibim-04.webp",
+          "thumb": "patrick-gibim/patrick-gibim-04-thumb.webp",
+          "alt": "Retrato de um homem segurando uma câmera fotográfica",
+          "largura": 1067,
+          "altura": 1600,
+          "thumb_largura": 467,
+          "thumb_altura": 700
+        },
+        {
+          "arquivo": "patrick-gibim/patrick-gibim-05.webp",
+          "thumb": "patrick-gibim/patrick-gibim-05-thumb.webp",
+          "alt": "Fachada da Faculdade SENAI Theobaldo de Nigris",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "patrick-gibim/patrick-gibim-06.webp",
+          "thumb": "patrick-gibim/patrick-gibim-06-thumb.webp",
+          "alt": "Caixa de quebra-cabeça sobre uma mesa",
+          "largura": 1600,
+          "altura": 1067,
+          "thumb_largura": 700,
+          "thumb_altura": 467
+        },
+        {
+          "arquivo": "patrick-gibim/patrick-gibim-07.webp",
+          "thumb": "patrick-gibim/patrick-gibim-07-thumb.webp",
+          "alt": "Rapaz de mochila em pé diante de uma parede de vidro",
+          "largura": 1067,
+          "altura": 1600,
+          "thumb_largura": 467,
+          "thumb_altura": 700
+        },
+        {
+          "arquivo": "patrick-gibim/patrick-gibim-08.webp",
+          "thumb": "patrick-gibim/patrick-gibim-08-thumb.webp",
+          "alt": "Mulher apoiada em uma bancada, sorrindo",
+          "largura": 1067,
+          "altura": 1600,
+          "thumb_largura": 467,
+          "thumb_altura": 700
+        }
+      ]
+    }
+  ]
+}
