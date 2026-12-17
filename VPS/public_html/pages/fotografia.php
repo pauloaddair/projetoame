@@ -201,12 +201,6 @@ if ($dados && !empty($dados['alunos'])) {
                         </small>
                     </div>
                 </div>
-                <?php if (!empty($aluno['candidato_id'])): ?>
-                <a href="<?php echo $raiz; ?>curriculo/<?php echo (int)$aluno['candidato_id']; ?>"
-                   class="btn btn-outline-primary rounded-pill px-4">
-                    <i class="fas fa-id-card mr-1"></i> Ver currículo
-                </a>
-                <?php endif; ?>
             </div>
 
             <div class="fotografia-galeria">

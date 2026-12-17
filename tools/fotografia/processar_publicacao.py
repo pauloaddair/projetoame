@@ -113,7 +113,6 @@ def main():
             "slug": aluno["slug"],
             "nome": aluno["nome"],
             "nome_curto": aluno["nome_curto"],
-            "candidato_id": aluno["candidato_id"],
             "total_pasta": len(m["fotos"]),
             "fotos": fotos_pub,
         })

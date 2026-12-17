@@ -17,7 +17,7 @@ Página pública: `https://projetoame.org/fotografia` (`VPS/public_html/pages/fo
 - **32 fotos** (seleção de 8 por aluno), em `img/portfolio/fotografia/2026/<slug>/`:
   `-NN.webp` (lado maior 1600 px) e `-NN-thumb.webp` (lado maior 700 px).
 - Manifesto da página: `include/portfolio_fotografia.json` (nomes, alt, dimensões e o
-  total da pasta de origem).
+  total da pasta de origem). Sem IDs internos (`candidato_id`) e sem o link do Drive.
 - Imagens em sRGB, sem EXIF/GPS/ICC, geradas a partir dos originais baixados para
   `local/portfolio_fotografia/originais/` (fora do Git).
 
@@ -43,7 +43,9 @@ python tools/fotografia/processar_publicacao.py # gera WebP, apaga EXIF e reescr
 ## Onde a página é referenciada
 
 - `pages/curriculo.php`: link "Ver portfólio da turma SENAI 2026" na certificação
-  `FOTOGRAFIA` de cada currículo.
+  `FOTOGRAFIA` de cada currículo (sentido currículo → portfólio). A página `/fotografia`
+  **não** linka para `/curriculo/<id>`: decisão de 17/12/2026, pois currículo é recurso
+  destinado a responsáveis logados (LGPD).
 - `pages/eventopublico.php`: botão para o portfólio em eventos cujo nome contém
   "Fotografia" (atividades 29, 31 e 32).
 - `pages/nossaatuacao.php`: cartão "Fotografia Inclusiva".

@@ -41,7 +41,7 @@ skills:
 | **AGO 2026**    | 🏛️ **Convocada para 17/10/2026 (Híbrida — SENAI / Google Meet)** — Edital publicado em `/edital_ago_2026` em 07/10/2026 |
 | **Governança**  | Estatuto integral (38 arts.) em `ESTATUTO_VIGENTE_TEXTO_INTEGRAL.md` · reforma proposta em `ANALISE_ESTATUTO_E_REFORMA_2026.md` · Edital formal em `EDITAL_CONVOCACAO_AGO_17OUT2026.md` |
 | **Domínios**    | `projetoame.org`, `abiat.org.br`, `projetoame.ong.br`, `projetoame.org.br`, `amedjs.ong.br`, `lovecoffee.ong.br` |
-| **Última Atualização** | 17/12/2026: Publicado o portfólio público de **Fotografia Inclusiva** em `projetoame.org/fotografia` — 32 fotos selecionadas da Turma SENAI-ProjetoAME-Fotografia-2026 (8 de cada: Carolina 104, Gustavo 71, Lucas 231, Patrick 234), galeria WebP com lightbox, links nos currículos, na Nossa Atuação e no menu do WordPress (item 2083); pipeline em `tools/fotografia/`. Pendente: validação de autoria/consentimento de imagem. |
+| **Última Atualização** | 17/12/2026: Publicado o portfólio público de **Fotografia Inclusiva** em `projetoame.org/fotografia` — 32 fotos selecionadas da Turma SENAI-ProjetoAME-Fotografia-2026 (8 de cada: Carolina, Gustavo, Lucas e Patrick), galeria WebP com lightbox, link na Nossa Atuação e no menu do WordPress (item 2083); pipeline em `tools/fotografia/`. Removidos os botões "Ver currículo" e o `candidato_id` do manifesto (LGPD). Pendente: validação de autoria/consentimento de imagem e trancar a rota `/curriculo` (hoje pública). |
 
 ### 🖥️ Ambiente Local (SOHO)
 | Campo         | Valor                                                                   |
@@ -92,9 +92,9 @@ skills:
 | `tools/fotografia/`             | Pipeline Drive → curadoria → WebP e README (origem/arquivo) |
 
 ### 📌 Próximas tarefas (17/12/2026)
-1. `task_projetoame_09` — Validar com a coordenação e o instrutor do SENAI a autoria/créditos das 32 fotos publicadas e o consentimento de imagem de quem aparece nelas.
-2. `task_projetoame_10` — Solicitar/coletar as pastas dos demais formandos da trilha FOTOGRAFIA (Turmas 1 e 2) e ampliar a curadoria além das 32 imagens atuais.
-3. `task_projetoame_11` — Corrigir a rota pública de detalhe dos eventos (`/ano/slug`) e publicar no blog do WordPress a cobertura do Curso de Fotografia 2026 com link para `/fotografia`.
+1. `task_projetoame_12` — Restringir `/curriculo/<id>` e a geração de PDF (`?gerar_pdf=1`) a responsáveis logados (LGPD); a rota hoje é pública e expõe dados pessoais.
+2. `task_projetoame_09` — Validar com a coordenação e o instrutor do SENAI a autoria/créditos das 32 fotos publicadas e o consentimento de imagem de quem aparece nelas.
+3. `task_projetoame_10` — Solicitar/coletar as pastas dos demais formandos da trilha FOTOGRAFIA (Turmas 1 e 2) e ampliar a curadoria além das 32 imagens atuais.
 
 ---
 
