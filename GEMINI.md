@@ -94,7 +94,7 @@ skills:
 ### 📌 Próximas tarefas (17/12/2026)
 1. `task_projetoame_12` — Restringir `/curriculo/<id>` e a geração de PDF (`?gerar_pdf=1`) a responsáveis logados (LGPD); a rota hoje é pública e expõe dados pessoais.
 2. `task_projetoame_09` — Validar com a coordenação e o instrutor do SENAI a autoria/créditos das 32 fotos publicadas e o consentimento de imagem de quem aparece nelas.
-3. `task_projetoame_10` — Solicitar/coletar as pastas dos demais formandos da trilha FOTOGRAFIA (Turmas 1 e 2) e ampliar a curadoria além das 32 imagens atuais.
+3. `task_projetoame_10` — Curar o acervo da Turma 1 (2025) localizado no OneDrive (124 originais + 227 sociais, com 100 duplicadas, + 133 de Luiz Renato + 8 sociais; 52 vídeos) e cobrar material individual dos 4 formandos da Turma 2 ainda sem pasta. Relatório em `apoio\2026-12-17 — Fotos da Turma 1 de Fotografia (2025) localizadas.md`.
 
 ---
 
