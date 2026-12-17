@@ -126,7 +126,7 @@ $imagem_capa = (!empty($evento['imagem_url']) && strpos($evento['imagem_url'], '
                     <?php if (stripos($evento['nome'], 'fotografia') !== false): ?>
                         <div class="mt-2">
                             <a href="<?php echo $GLOBALS['app_web_root']; ?>fotografia" class="btn btn-outline-info rounded-pill px-4 py-2 font-weight-bold">
-                                📷 Ver portfólio da turma SENAI 2026 ➔
+                                📷 Ver portfólio de Fotografia Inclusiva ➔
                             </a>
                         </div>
                     <?php endif; ?>

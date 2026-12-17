@@ -41,7 +41,7 @@ skills:
 | **AGO 2026**    | 🏛️ **Convocada para 17/10/2026 (Híbrida — SENAI / Google Meet)** — Edital publicado em `/edital_ago_2026` em 07/10/2026 |
 | **Governança**  | Estatuto integral (38 arts.) em `ESTATUTO_VIGENTE_TEXTO_INTEGRAL.md` · reforma proposta em `ANALISE_ESTATUTO_E_REFORMA_2026.md` · Edital formal em `EDITAL_CONVOCACAO_AGO_17OUT2026.md` |
 | **Domínios**    | `projetoame.org`, `abiat.org.br`, `projetoame.ong.br`, `projetoame.org.br`, `amedjs.ong.br`, `lovecoffee.ong.br` |
-| **Última Atualização** | 17/12/2026: Publicado o portfólio público de **Fotografia Inclusiva** em `projetoame.org/fotografia` — 32 fotos selecionadas da Turma SENAI-ProjetoAME-Fotografia-2026 (8 de cada: Carolina, Gustavo, Lucas e Patrick), galeria WebP com lightbox, link na Nossa Atuação e no menu do WordPress (item 2083); pipeline em `tools/fotografia/`. Removidos os botões "Ver currículo" e o `candidato_id` do manifesto (LGPD). Pendente: validação de autoria/consentimento de imagem e trancar a rota `/curriculo` (hoje pública). |
+| **Última Atualização** | 17/12/2026: `/fotografia` reorganizada por **Turma 2 · 2026** (Aulas e visitas + 4 portfólios) e **Turma 1 · 2025** (Aulas e oficinas + Luiz Renato), 7 galerias / 59 imagens, com pipeline em `tools/fotografia/` (Drive + OneDrive/E:); manifesto final `turmas` → `galerias`, sem `candidato_id` e sem link do Drive. Pendências: consentimento/autoria das galerias novas; 4 formandos da Turma 2 sem pasta individual; rota `/curriculo` ainda pública. |
 
 ### 🖥️ Ambiente Local (SOHO)
 | Campo         | Valor                                                                   |
@@ -94,7 +94,7 @@ skills:
 ### 📌 Próximas tarefas (17/12/2026)
 1. `task_projetoame_12` — Restringir `/curriculo/<id>` e a geração de PDF (`?gerar_pdf=1`) a responsáveis logados (LGPD); a rota hoje é pública e expõe dados pessoais.
 2. `task_projetoame_09` — Validar com a coordenação e o instrutor do SENAI a autoria/créditos das 32 fotos publicadas e o consentimento de imagem de quem aparece nelas.
-3. `task_projetoame_10` — Curar o acervo da Turma 1 (2025) localizado no OneDrive (124 originais + 227 sociais, com 100 duplicadas, + 133 de Luiz Renato + 8 sociais; 52 vídeos) e cobrar material individual dos 4 formandos da Turma 2 ainda sem pasta. Relatório em `apoio\2026-12-17 — Fotos da Turma 1 de Fotografia (2025) localizadas.md`.
+3. `task_projetoame_10` — Construir os portfólios individuais dos 4 formandos da Turma 2 ainda sem pasta (Beatriz Vitória, Juliana Bessa, Pedro Cardeal e Rafaela Fiori); a Turma 1 e as galerias coletivas já foram publicadas em 17/12/2026.
 
 ---
 

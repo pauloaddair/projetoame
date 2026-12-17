@@ -483,7 +483,7 @@ $result_candidatos = mysqli_query($conexao, $query_candidatos);
                             </small>
                             <?php if ($esp['especialidade'] === 'FOTOGRAFIA'): ?>
                               <a href="<?php echo $app_web_root; ?>fotografia" class="d-inline-block small font-weight-bold mt-1">
-                                <i class="fas fa-camera-retro mr-1"></i>Ver portfólio da turma SENAI 2026
+                                <i class="fas fa-camera-retro mr-1"></i>Ver portfólio de Fotografia Inclusiva
                               </a>
                             <?php endif; ?>
                           </div>

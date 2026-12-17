@@ -234,7 +234,7 @@ $res_recentes = mysqli_query($conexao, $query_recentes);
                 <h5 class="font-weight-bold mb-1"><i class="fas fa-camera mr-2"></i>Fotografia Inclusiva</h5>
                 <p class="mb-0" style="opacity: .85;">
                   Formação em Fotografia Profissional em parceria com a Faculdade SENAI Theobaldo de Nigris.
-                  Veja o portfólio da turma 2026.
+                  Veja os portfólios das turmas de 2025 e 2026.
                 </p>
               </div>
               <a href="<?php echo $GLOBALS['app_web_root']; ?>fotografia" class="btn btn-warning rounded-pill px-4 mt-3 mt-md-0 font-weight-bold">

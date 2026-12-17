@@ -69,7 +69,7 @@ python tools/fotografia/montar_portfolio.py     # -> VPS/public_html/include/por
 
 ## Onde a página é referenciada
 
-- `pages/curriculo.php`: link "Ver portfólio da turma SENAI 2026" na certificação
+- `pages/curriculo.php`: link "Ver portfólio de Fotografia Inclusiva" na certificação
   `FOTOGRAFIA` de cada currículo (sentido currículo → portfólio). A página `/fotografia`
   **não** linka para `/curriculo/<id>`: decisão de 17/12/2026, pois currículo é recurso
   destinado a responsáveis logados (LGPD).
