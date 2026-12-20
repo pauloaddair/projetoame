@@ -259,8 +259,9 @@ if ($action === 'criar_escala_oficial' && $_SERVER['REQUEST_METHOD'] === 'POST')
         ];
 
         $extras = [
-            'tipo' => "'Evento Institucional'",
+            'tipo' => "'Trabalho'",
             'endereco' => "'Rua Bresser, 2315 - Mooca, São Paulo/SP'",
+            'maps' => "'https://maps.app.goo.gl/1JMQ1L8kyK3767ur7'",
             'obs' => "'Operação completa pelos associados AME (Recepção, Atendimento, LOVE Coffee, Fotografia e AME DJs) + Entrega Certificados 2026 + Lançamento Eu Sou Feliz'",
             'aval_grupo' => '1',
             'escala_fechada' => '0',
@@ -300,6 +301,10 @@ if ($action === 'criar_escala_oficial' && $_SERVER['REQUEST_METHOD'] === 'POST')
         foreach ($turnos as $t) {
             $hf = ['evento_id', 'data_inicio', 'data_final', 'vagas'];
             $hv = [$eventoId, "'{$t[0]}'", "'{$t[1]}'", (int)$t[2]];
+            if (isset($hCols['empresa_id'])) {
+                $hf[] = 'empresa_id';
+                $hv[] = '0';
+            }
             if (isset($hCols['tipo'])) {
                 $hf[] = 'tipo';
                 $hv[] = "'" . mysqli_real_escape_string($conexao, $t[3]) . "'";
