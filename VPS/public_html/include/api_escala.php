@@ -3,6 +3,15 @@ header('Content-Type: application/json');
 include_once(dirname(__DIR__) . '/database/conexao.php');
 include_once(__DIR__ . '/funcoes.php');
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+if (!isset($_SESSION['nivel']) || (int)$_SESSION['nivel'] < 3) {
+    http_response_code(403);
+    echo json_encode(['success' => false, 'message' => 'Acesso administrativo restrito.']);
+    exit;
+}
+
 if (function_exists('garantir_tabelas_suporte_escala')) {
     garantir_tabelas_suporte_escala($conexao);
 }

@@ -1,6 +1,16 @@
 <?php
 date_default_timezone_set('America/Sao_Paulo');
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+if (!isset($_SESSION['nivel']) || (int)$_SESSION['nivel'] < 3) {
+    include_once __DIR__ . '/restrito.php';
+    include_once __DIR__ . '/../include/html_footer_scripts.php';
+    include_once __DIR__ . '/../include/end.php';
+    return;
+}
+
 // --- LÓGICA DE BACKEND (Responde a requisições AJAX diretas) ---
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Content-Type: application/json');
