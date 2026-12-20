@@ -410,6 +410,12 @@ document.addEventListener('DOMContentLoaded', function() {
     let currentEscalaData = null;
     let currentSelectedPresencaHorarioId = 0;
 
+    function escapeHtmlEscala(valor) {
+        return String(valor === null || valor === undefined ? '' : valor).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
     function carregarDetalhesEvento(id) {
         if (!id) return;
      
@@ -455,8 +461,29 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
 
                 const preSelectedCounts = new Map();
+                let especialidadesDisponiveis = Array.isArray(data.especialidades_disponiveis) ? data.especialidades_disponiveis.slice() : [];
+                if (!especialidadesDisponiveis.length) {
+                    const setEspecialidades = new Set();
+                    data.candidatos.forEach(function (c) {
+                        (Array.isArray(c.especialidades) ? c.especialidades : []).forEach(function (e) {
+                            setEspecialidades.add(e);
+                        });
+                    });
+                    especialidadesDisponiveis = Array.from(setEspecialidades).sort();
+                }
+                let opcoesFiltroEspecialidade = '<option value="">Todas as especialidades</option>';
+                especialidadesDisponiveis.forEach(function (esp) {
+                    opcoesFiltroEspecialidade += '<option value="' + escapeHtmlEscala(esp) + '">' + escapeHtmlEscala(esp) + '</option>';
+                });
                 let tableHtml = `
-                    <table class="table table-striped table-bordered align-middle">
+                    <div class="d-flex flex-wrap align-items-center mb-3">
+                        <label for="filtro-especialidade" class="font-weight-bold mr-2 mb-1">Filtrar por especialidade:</label>
+                        <select id="filtro-especialidade" class="form-control mr-2 mb-1" style="max-width: 260px;">
+                            ${opcoesFiltroEspecialidade}
+                        </select>
+                        <small id="filtro-especialidade-contador" class="text-muted"></small>
+                    </div>
+                    <table id="escala-tabela" class="table table-striped table-bordered align-middle">
                         <thead class="thead-dark">
                             <tr>
                                 <th>Rodízio</th>
@@ -479,11 +506,16 @@ document.addEventListener('DOMContentLoaded', function() {
     
                 data.candidatos.forEach(candidato => {
                     const rowClass = candidato.ativo == 0 ? 'table-success' : '';
-                    tableHtml += `<tr class="${rowClass}">`;
+                    const especialidadesCandidato = Array.isArray(candidato.especialidades) ? candidato.especialidades : [];
+                    const especialidadesAttr = escapeHtmlEscala(especialidadesCandidato.join('|'));
+                    const especialidadesBadges = especialidadesCandidato.map(function (esp) {
+                        return '<span class="badge badge-info ml-1">' + escapeHtmlEscala(esp) + '</span>';
+                    }).join('');
+                    tableHtml += `<tr class="${rowClass}" data-especialidades="${especialidadesAttr}">`;
                     tableHtml += `<td>${candidato.rodizio}</td>`;
                     tableHtml += `<td><img src="${AppWebRoot}${candidato.url}" class="img-thumbnail rounded-circle" width="40" height="40" style="object-fit:cover;"></td>`;
                     tableHtml += `<td class="font-weight-bold">
-                        ${candidato.nome}
+                        ${candidato.nome}${especialidadesBadges}
                         ${candidato.presenca_confirmada == 1 ? '<span class="badge badge-success ml-1"><i class="fas fa-check mr-1"></i>Presente</span>' : ''}
                         ${candidato.ja_avaliado == 1 ? '<span class="badge badge-warning text-dark ml-1"><i class="fas fa-star mr-1"></i>Avaliado</span>' : ''}
                     </td>`;
@@ -519,6 +551,29 @@ document.addEventListener('DOMContentLoaded', function() {
                     </table>
                 `;
                 escalaContainer.innerHTML = tableHtml;
+
+                const filtroEspecialidade = document.getElementById('filtro-especialidade');
+                const filtrarPorEspecialidade = function () {
+                    const selecionada = filtroEspecialidade ? filtroEspecialidade.value : '';
+                    const linhas = document.querySelectorAll('#escala-tabela tbody tr');
+                    let visiveis = 0;
+                    linhas.forEach(function (tr) {
+                        const esps = (tr.dataset.especialidades || '').split('|').filter(Boolean);
+                        const mostrar = !selecionada || esps.indexOf(selecionada) !== -1;
+                        tr.style.display = mostrar ? '' : 'none';
+                        if (mostrar) visiveis++;
+                    });
+                    const contador = document.getElementById('filtro-especialidade-contador');
+                    if (contador) {
+                        contador.textContent = selecionada
+                            ? (visiveis + ' de ' + linhas.length + ' atendente(s) com ' + selecionada)
+                            : (linhas.length + ' atendente(s)');
+                    }
+                };
+                if (filtroEspecialidade) {
+                    filtroEspecialidade.addEventListener('change', filtrarPorEspecialidade);
+                }
+                filtrarPorEspecialidade();
     
                 const btnContainer = document.createElement('div');
                 btnContainer.className = 'mt-3 mb-4 d-flex flex-wrap gap-2';

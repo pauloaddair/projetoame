@@ -128,6 +128,19 @@ try {
             $candidatos_map[$c_id] = &$candidatos_data[count($candidatos_data) - 1]; // Reference to the last added candidate
         }
 
+        // 2.1 Especialidades dos candidatos (candidatos_especialidades) para filtro no painel
+        $especialidades_map = [];
+        $res_especialidades = @mysqli_query($conexao, "SELECT candidato_id, especialidade FROM candidatos_especialidades ORDER BY candidato_id ASC, especialidade ASC");
+        if ($res_especialidades) {
+            while ($esp = mysqli_fetch_assoc($res_especialidades)) {
+                $esp_cid = (int)$esp['candidato_id'];
+                $esp_nome = trim((string)$esp['especialidade']);
+                if ($esp_nome !== '') {
+                    $especialidades_map[$esp_cid][$esp_nome] = true;
+                }
+            }
+        }
+
         // 3. Fetch all disponibilidade records for the event's horarios
         if (!empty($horario_ids_in_event)) {
             $horario_ids_string = implode(',', $horario_ids_in_event);
@@ -153,6 +166,9 @@ try {
 
         // For candidates not found in disponibilidade for a specific horario, set default status
         foreach ($candidatos_data as &$candidato) {
+            $cand_cid = (int)$candidato['candidato_id'];
+            $candidato['especialidades'] = isset($especialidades_map[$cand_cid]) ? array_keys($especialidades_map[$cand_cid]) : [];
+
             foreach ($horarios_data as $horario) {
                 $horario_id = $horario['horario_id'];
                 if (!isset($candidato['horarios_status'][$horario_id])) {
@@ -185,10 +201,20 @@ try {
         }
         unset($candidato); // Break the reference
 
+        $especialidades_disponiveis = [];
+        foreach ($especialidades_map as $mapa_esp) {
+            foreach (array_keys($mapa_esp) as $nome_esp) {
+                $especialidades_disponiveis[$nome_esp] = true;
+            }
+        }
+        $especialidades_disponiveis = array_keys($especialidades_disponiveis);
+        sort($especialidades_disponiveis);
+
         echo json_encode([
             'success' => true,
             'horarios' => $horarios_data,
             'candidatos' => $candidatos_data,
+            'especialidades_disponiveis' => $especialidades_disponiveis,
             'event_image_url' => $event_image_url,
             'event_uuid' => $event_uuid,
             'event_nome' => $event_nome,
