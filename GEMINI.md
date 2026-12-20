@@ -41,7 +41,7 @@ skills:
 | **AGO 2026**    | 🏛️ **Convocada para 17/10/2026 (Híbrida — SENAI / Google Meet)** — Edital publicado em `/edital_ago_2026` em 07/10/2026 |
 | **Governança**  | Estatuto integral (38 arts.) em `ESTATUTO_VIGENTE_TEXTO_INTEGRAL.md` · reforma proposta em `ANALISE_ESTATUTO_E_REFORMA_2026.md` · Edital formal em `EDITAL_CONVOCACAO_AGO_17OUT2026.md` |
 | **Domínios**    | `projetoame.org`, `abiat.org.br`, `projetoame.ong.br`, `projetoame.org.br`, `amedjs.ong.br`, `lovecoffee.ong.br` |
-| **Última Atualização** | 17/12/2026: `/fotografia` reorganizada por **Turma 2 · 2026** (Aulas e visitas + 4 portfólios) e **Turma 1 · 2025** (Aulas e oficinas + Luiz Renato), 7 galerias / 59 imagens, com pipeline em `tools/fotografia/` (Drive + OneDrive/E:); manifesto final `turmas` → `galerias`, sem `candidato_id` e sem link do Drive. Pendências: consentimento/autoria das galerias novas; 4 formandos da Turma 2 sem pasta individual; rota `/curriculo` ainda pública. |
+| **Última Atualização** | 20/12/2026: **Blindagem LGPD de `/curriculo` e `?gerar_pdf=1` (`task_projetoame_12`)**: acesso restrito a usuários autenticados (`HTTP 302` -> `/login?next=...`), isolamento por vínculo em `candidatos_usuarios` para responsáveis (`HTTP 403` contra IDOR), coordenação (`nivel >= 3`) com acesso amplo, CSRF em `POST salvar_detalhes` e `X-Robots-Tag: noindex, nofollow, noarchive`. |
 
 ### 🖥️ Ambiente Local (SOHO)
 | Campo         | Valor                                                                   |
@@ -91,10 +91,10 @@ skills:
 | `include/portfolio_fotografia.json` | Manifesto da galeria (nomes, alt, dimensões) |
 | `tools/fotografia/`             | Pipeline Drive → curadoria → WebP e README (origem/arquivo) |
 
-### 📌 Próximas tarefas (17/12/2026)
-1. `task_projetoame_12` — Restringir `/curriculo/<id>` e a geração de PDF (`?gerar_pdf=1`) a responsáveis logados (LGPD); a rota hoje é pública e expõe dados pessoais.
-2. `task_projetoame_09` — Validar com a coordenação e o instrutor do SENAI a autoria/créditos das 32 fotos publicadas e o consentimento de imagem de quem aparece nelas.
-3. `task_projetoame_10` — Construir os portfólios individuais dos 4 formandos da Turma 2 ainda sem pasta (Beatriz Vitória, Juliana Bessa, Pedro Cardeal e Rafaela Fiori); a Turma 1 e as galerias coletivas já foram publicadas em 17/12/2026.
+### 📌 Próximas tarefas (20/12/2026)
+1. `task_ame_09` — Disparar Kit Pré-Recesso do 2º Encontro de Inclusão Através do Trabalho (`30/01/2027`, Auditório Max Schrappe — UNISENAI): voluntários/famílias, formalização LGPD dos 8 pré-confirmados, APS e convites corporativos.
+2. `task_projetoame_09` — Validar com a coordenação e o instrutor do SENAI a autoria/créditos das 32 fotos publicadas em `/fotografia` e o consentimento de imagem de quem aparece nelas.
+3. `task_projetoame_10` — Construir os portfólios individuais dos 4 formandos da Turma 2 ainda sem pasta (Beatriz Vitória, Juliana Bessa, Pedro Cardeal e Rafaela Fiori).
 
 ---
 

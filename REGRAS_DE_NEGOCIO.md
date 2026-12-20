@@ -49,6 +49,10 @@ Este documento centraliza as diretrizes de integração de escalas, reconhecimen
 ---
 
 ## 3. Emissão de Currículo Dinâmico (HTML/PDF)
+- **Controle de Acesso (LGPD):** A rota `/curriculo` (incluindo `/curriculo/<id>`, `?gerar_pdf=1` e `POST salvar_detalhes`) é **estritamente privada** (`X-Robots-Tag: noindex, nofollow, noarchive`).
+  - Visitantes não autenticados são redirecionados (`HTTP 302`) para `/login?next=...`.
+  - **Responsáveis (`nivel < 3`):** podem visualizar, editar qualificações (`salvar_detalhes` com token CSRF) e exportar PDF **exclusivamente** dos associados vinculados à sua conta na tabela `candidatos_usuarios` (tentativas para outros `candidato_id` retornam `HTTP 403`).
+  - **Coordenação (`nivel >= 3`):** possui acesso amplo a todos os associados cadastrados.
 - **Geração de Currículo**: A página `curriculo.php` monta em tempo real a trajetória profissional do atendente com base na sua atuação no projeto.
 - **Filtro Histórico**: Realiza buscas nas tabelas de eventos e disponibilidade, filtrando pelo `candidato_id` e status `escalado = 1`, ordenando as feiras e cursos de forma cronológica decrescente.
 - **Conversão PDF**: Gera o currículo consolidado em PDF via biblioteca FPDF, ocultando dados sensíveis e exibindo as fotos do atendente escalado nos eventos oficiais.

@@ -4,6 +4,12 @@ $ref="";
 if (isset($_SERVER['HTTP_REFERER'])){
 	$ref = $_SERVER['HTTP_REFERER'];	
 }
+if (isset($_GET['next']) && is_string($_GET['next'])) {
+	$next_candidate = trim($_GET['next']);
+	if (preg_match('#^/[a-zA-Z0-9_\-\/\?\=\&\%]*$#', $next_candidate) && strpos($next_candidate, '//') === false && stripos($next_candidate, 'login') === false) {
+		$ref = $next_candidate;
+	}
+}
 /*
 echo "<pre>";
 print_r($_POST);

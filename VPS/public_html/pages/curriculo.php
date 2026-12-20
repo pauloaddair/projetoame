@@ -1,25 +1,115 @@
 <?php
+$base_path = dirname(__DIR__) . '/';
 $app_web_root = $GLOBALS['app_web_root'] ?? '/';
 $titulo = "Currículo Inclusivo";
 
-if (isset($parametros[1])) {
+header('X-Robots-Tag: noindex, nofollow, noarchive');
+header('Cache-Control: private, no-store, no-cache, must-revalidate');
+
+// Guarda 1: Exige sessão autenticada antes de qualquer consulta ou saída
+if (empty($_SESSION['id'])) {
+    $req_uri = $_SERVER['REQUEST_URI'] ?? ($app_web_root . 'curriculo');
+    if (!is_string($req_uri) || !preg_match('#^/[a-zA-Z0-9_\-\/\?\=\&\%]*$#', $req_uri) || strpos($req_uri, '//') !== false) {
+        $req_uri = $app_web_root . 'curriculo';
+    }
+    header('Location: ' . $app_web_root . 'login?next=' . urlencode($req_uri), true, 302);
+    exit;
+}
+
+$usuario_id = (int)$_SESSION['id'];
+$nivel_usuario = isset($_SESSION['nivel']) ? (int)$_SESSION['nivel'] : 0;
+$is_admin = ($nivel_usuario >= 3);
+
+if (empty($_SESSION['csrf_curriculo'])) {
+    $_SESSION['csrf_curriculo'] = bin2hex(random_bytes(32));
+}
+$csrf_token = $_SESSION['csrf_curriculo'];
+
+// Carrega apenas os associados autorizados para este usuário
+$candidatos_lista = [];
+$candidatos_permitidos = [];
+if ($is_admin) {
+    $q_cands = "SELECT candidato_id, nome, Email, Telefone, cidade, ativo FROM candidatos ORDER BY ativo DESC, nome ASC";
+    $res_cands = mysqli_query($conexao, $q_cands);
+    if ($res_cands) {
+        while ($row_c = mysqli_fetch_assoc($res_cands)) {
+            $cid = (int)$row_c['candidato_id'];
+            $candidatos_lista[] = $row_c;
+            $candidatos_permitidos[$cid] = true;
+        }
+    }
+} else {
+    $stmt_cands = mysqli_prepare($conexao, "SELECT c.candidato_id, c.nome, c.Email, c.Telefone, c.cidade, c.ativo FROM candidatos c INNER JOIN candidatos_usuarios cu ON c.candidato_id = cu.candidato_id WHERE cu.usuario_id = ? ORDER BY c.ativo DESC, c.nome ASC");
+    if ($stmt_cands) {
+        mysqli_stmt_bind_param($stmt_cands, "i", $usuario_id);
+        mysqli_stmt_execute($stmt_cands);
+        $res_cands = mysqli_stmt_get_result($stmt_cands);
+        while ($row_c = mysqli_fetch_assoc($res_cands)) {
+            $cid = (int)$row_c['candidato_id'];
+            $candidatos_lista[] = $row_c;
+            $candidatos_permitidos[$cid] = true;
+        }
+    }
+}
+
+if (isset($parametros[1]) && $parametros[1] !== '') {
     $_GET['candidato_id'] = (int)$parametros[1];
+    $_GET['visualizar'] = 1;
+} elseif (!$is_admin && empty($_GET['candidato_id']) && empty($_POST['candidato_id']) && count($candidatos_lista) === 1) {
+    $_GET['candidato_id'] = (int)$candidatos_lista[0]['candidato_id'];
     $_GET['visualizar'] = 1;
 }
 
-// Processar salvamento de detalhes
-if (isset($_POST['salvar_detalhes']) && isset($_POST['candidato_id']) && isset($_POST['detalhes'])) {
+$req_candidato_id = isset($_POST['candidato_id']) ? (int)$_POST['candidato_id'] : (isset($_GET['candidato_id']) ? (int)$_GET['candidato_id'] : 0);
+
+// Guarda 2: Responsáveis só podem acessar associados vinculados à sua conta
+if (!$is_admin && $req_candidato_id > 0 && empty($candidatos_permitidos[$req_candidato_id])) {
+    http_response_code(403);
+    include_once($base_path . 'include/html_head.php');
+    ?>
+    <body class="bg-light">
+      <?php include_once($base_path . 'include/nav.php'); ?>
+      <div class="container py-5 mt-5">
+        <div class="card shadow-sm border-0">
+          <div class="card-body p-4 text-center">
+            <i class="fas fa-lock fa-3x text-danger mb-3"></i>
+            <h1 class="h4 font-weight-bold text-dark">Acesso Restrito</h1>
+            <p class="text-muted mb-4">Você só pode visualizar ou exportar o currículo de associados vinculados à sua conta de responsável.</p>
+            <a href="<?php echo $app_web_root; ?>meuperfil" class="btn btn-primary btn-sm rounded-pill px-4">
+              <i class="fas fa-arrow-left mr-1"></i> Voltar ao Meu Perfil
+            </a>
+          </div>
+        </div>
+      </div>
+      <?php
+      include_once($base_path . 'include/footer-database.php');
+      include_once($base_path . 'include/end.php');
+      ?>
+    <?php
+    exit;
+}
+
+// Guarda 3: Processar salvamento de detalhes (com CSRF e verificação de permissão)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['salvar_detalhes']) && isset($_POST['candidato_id']) && isset($_POST['detalhes'])) {
     $candidato_id = (int)$_POST['candidato_id'];
-    $detalhes = trim($_POST['detalhes']);
-    
-    $query_update = "UPDATE candidatos SET detalhes = ? WHERE candidato_id = ?";
-    $stmt_update = mysqli_prepare($conexao, $query_update);
-    mysqli_stmt_bind_param($stmt_update, "si", $detalhes, $candidato_id);
-    
-    if (mysqli_stmt_execute($stmt_update)) {
-        $mensagem_sucesso = "Detalhes salvos com sucesso!";
+    $token_enviado = $_POST['csrf_token'] ?? '';
+    if (!is_string($token_enviado) || !hash_equals($csrf_token, $token_enviado)) {
+        http_response_code(403);
+        $mensagem_erro = "Sessão expirada ou token de segurança inválido. Recarregue a página e tente novamente.";
+    } elseif ($candidato_id <= 0 || (!$is_admin && empty($candidatos_permitidos[$candidato_id]))) {
+        http_response_code(403);
+        $mensagem_erro = "Você não tem permissão para editar os dados deste associado.";
     } else {
-        $mensagem_erro = "Erro ao salvar detalhes: " . mysqli_error($conexao);
+        $detalhes = trim($_POST['detalhes']);
+        $query_update = "UPDATE candidatos SET detalhes = ? WHERE candidato_id = ?";
+        $stmt_update = mysqli_prepare($conexao, $query_update);
+        mysqli_stmt_bind_param($stmt_update, "si", $detalhes, $candidato_id);
+
+        if (mysqli_stmt_execute($stmt_update)) {
+            $mensagem_sucesso = "Detalhes salvos com sucesso!";
+        } else {
+            $mensagem_erro = "Erro ao salvar detalhes: " . mysqli_error($conexao);
+        }
     }
 }
 
@@ -237,12 +327,15 @@ if (isset($_GET['gerar_pdf']) && isset($_GET['candidato_id'])) {
         $nome_arquivo = 'curriculo_' . preg_replace('/[^a-zA-Z0-9]/', '_', $candidato['nome']) . '.pdf';
         $pdf->Output('D', $nome_arquivo);
         exit;
+    } else {
+        http_response_code(404);
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo "Candidato não encontrado.";
+        exit;
     }
 }
 
-// Buscar candidatos para o select
-$query_candidatos = "SELECT candidato_id, nome, Email, Telefone, cidade, ativo FROM candidatos ORDER BY ativo DESC, nome ASC";
-$result_candidatos = mysqli_query($conexao, $query_candidatos);
+include_once($base_path . 'include/html_head.php');
 ?>
 
 <body class="bg-light">
@@ -258,9 +351,15 @@ $result_candidatos = mysqli_query($conexao, $query_candidatos);
         <p class="text-muted small mb-0">Visualização, enriquecimento curricular e emissão em PDF para associados do Projeto AME.</p>
       </div>
       <div class="mt-2 mt-md-0">
-        <a href="<?php echo $app_web_root; ?>casting" class="btn btn-outline-primary btn-sm rounded-pill">
-          <i class="fas fa-arrow-left mr-1"></i> Voltar ao Casting
-        </a>
+        <?php if ($is_admin): ?>
+          <a href="<?php echo $app_web_root; ?>casting" class="btn btn-outline-primary btn-sm rounded-pill">
+            <i class="fas fa-arrow-left mr-1"></i> Voltar ao Casting
+          </a>
+        <?php else: ?>
+          <a href="<?php echo $app_web_root; ?>meuperfil" class="btn btn-outline-primary btn-sm rounded-pill">
+            <i class="fas fa-arrow-left mr-1"></i> Voltar ao Meu Perfil
+          </a>
+        <?php endif; ?>
       </div>
     </div>
 
@@ -280,6 +379,11 @@ $result_candidatos = mysqli_query($conexao, $query_candidatos);
     <?php endif; ?>
 
     <!-- Seletor de Candidato -->
+    <?php if (!$is_admin && empty($candidatos_lista)): ?>
+      <div class="alert alert-warning shadow-sm border-0">
+        <i class="fas fa-exclamation-circle mr-2"></i>Nenhum associado vinculado à sua conta de responsável. Caso precise de acesso, entre em contato com a coordenação do Projeto AME.
+      </div>
+    <?php else: ?>
     <div class="card shadow-sm border-0 mb-4">
       <div class="card-header bg-white font-weight-bold">
         <i class="fas fa-search mr-2 text-primary"></i>Selecionar Atendente / Candidato
@@ -291,14 +395,14 @@ $result_candidatos = mysqli_query($conexao, $query_candidatos);
               <label for="candidato_select" class="small font-weight-bold text-muted">Escolha o candidato:</label>
               <select class="form-control" id="candidato_select" name="candidato_id" required>
                 <option value="">Selecione um candidato...</option>
-                <?php while ($cand = mysqli_fetch_assoc($result_candidatos)): ?>
+                <?php foreach ($candidatos_lista as $cand): ?>
                   <?php $status_label = ($cand['ativo'] == 1) ? 'Ativo' : 'Inativo'; ?>
                   <option value="<?php echo $cand['candidato_id']; ?>" 
-                          <?php echo (isset($_GET['candidato_id']) && $_GET['candidato_id'] == $cand['candidato_id']) ? 'selected' : ''; ?>>
+                          <?php echo (isset($_GET['candidato_id']) && (int)$_GET['candidato_id'] === (int)$cand['candidato_id']) ? 'selected' : ''; ?>>
                     <?php echo htmlspecialchars($cand['nome']); ?> [<?php echo $status_label; ?>]
                     <?php if ($cand['cidade']): ?> (<?php echo htmlspecialchars($cand['cidade']); ?>)<?php endif; ?>
                   </option>
-                <?php endwhile; ?>
+                <?php endforeach; ?>
               </select>
             </div>
             <div class="form-group col-md-4 mb-2">
@@ -313,6 +417,7 @@ $result_candidatos = mysqli_query($conexao, $query_candidatos);
         </form>
       </div>
     </div>
+    <?php endif; ?>
 
     <?php if (isset($_GET['visualizar']) && isset($_GET['candidato_id'])): ?>
       <?php
@@ -349,6 +454,7 @@ $result_candidatos = mysqli_query($conexao, $query_candidatos);
         </div>
         <div class="card-body">
           <form method="POST" action="">
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token); ?>">
             <input type="hidden" name="candidato_id" value="<?php echo $candidato['candidato_id']; ?>">
             <div class="form-group">
               <label for="detalhes" class="small text-muted font-weight-bold">Cursos, habilidades e experiências práticas:</label>

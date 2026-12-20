@@ -39,7 +39,7 @@ if ($parametros[0] === 'include' && !empty($parametros[1])) {
 }
 
 // Páginas que dispensam o header/footer padrão
-$paginas_sem_template = ['gerarcertificados', 'api_get_candidato', 'api_get_perfil', 'api_perfil_save', 'api_usuario_save', 'webhook_pagseguro', 'gerar_atestado'];
+$paginas_sem_template = ['gerarcertificados', 'api_get_candidato', 'api_get_perfil', 'api_perfil_save', 'api_usuario_save', 'webhook_pagseguro', 'gerar_atestado', 'curriculo'];
 
 // Pré-carregamento de Meta Tags OpenGraph para rotas públicas específicas
 if ($parametros[0] === 'escala') {
@@ -77,7 +77,7 @@ if ($parametros[0] === 'escala') {
 
 $rota_limpa = preg_replace('/[^a-zA-Z0-9_\-]/', '', $parametros[0]);
 
-if (in_array($rota_limpa, $paginas_sem_template) || ($rota_limpa === 'curriculo' && isset($_GET['gerar_pdf']))) {
+if (in_array($rota_limpa, $paginas_sem_template)) {
     $target = $base_path . 'pages/' . $rota_limpa . '.php';
     if (file_exists($target)) {
         include_once($target);

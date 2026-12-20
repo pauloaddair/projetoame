@@ -17,6 +17,16 @@ relacionados:
 
 # Histórico de Trabalho - Projeto AME
 
+- **20/12/2026 - Blindagem LGPD da rota `/curriculo` e geração de PDF (`task_projetoame_12`):**
+    - **Problema:** `pages/curriculo.php` não exigia sessão autenticada, expondo dados pessoais (nome, e-mail, telefone, nascimento, endereço, CEP, RG e CPF no PDF) e permitindo `POST salvar_detalhes` publicamente em `/curriculo/<id>` e `?gerar_pdf=1`.
+    - **Implementação (`index.php`, `pages/curriculo.php`, `pages/login.php`):**
+        - Adicionado `'curriculo'` em `$paginas_sem_template` no Front Controller (`index.php`) para garantir emissão de headers HTTP antes de qualquer saída HTML.
+        - **Guarda 1 (Autenticação):** visitantes sem `$_SESSION['id']` recebem `HTTP 302` para `/login?next=<uri>` (com sanitização estrita de path relativo em `login.php`), bloqueando visualização, `POST` e geração de PDF.
+        - **Guarda 2 (Autorização por Vínculo):** responsáveis (`nivel < 3`) acessam exclusivamente associados vinculados em `candidatos_usuarios` (tentativas para terceiros retornam `HTTP 403` tanto no HTML quanto no PDF; se houver 1 único associado vinculado, ele é pré-selecionado; botão de retorno aponta para `/meuperfil`). Coordenação (`nivel >= 3`) mantém acesso amplo e retorno para `/casting`.
+        - **Guarda 3 (CSRF & Privacidade):** token `$_SESSION['csrf_curriculo']` + `hash_equals` obrigatório em `POST salvar_detalhes` e headers `X-Robots-Tag: noindex, nofollow, noarchive` + `Cache-Control: private, no-store, no-cache, must-revalidate`.
+    - **Verificação:** suíte local com 6 cenários (anônimo 302 HTML/PDF/POST, IDOR 403 HTML/PDF, responsável 200 HTML/PDF, admin 200 + CSRF negativo 403). Deploy cirúrgico na VPS1 com backup em `/home/projetoame/backups/curriculo_lgpd_20261220/`, `php -l` limpo, SHA-256 conferido e `curl` ao vivo retornando `HTTP/2 302` nos 3 formatos de URL; rotas vizinhas (`/fotografia`, `/encontro2027`, `/home/`) preservadas em `HTTP 200`.
+    - **Ação colateral na VPS1:** `/dev/sda1` estava 100% cheio (`Errcode: 28` no MariaDB) devido à falha de sync de backups com a VPS3 (18–20/12). Liberados `2,2 GB` de forma não-destrutiva (`journalctl --vacuum-size=100M`, `apt-get clean`, truncate de `/root/.pm2/logs/*.log`), restabelecendo o banco sem apagar backups.
+
 - **17/12/2026 - Portfólio `/fotografia` separado por turmas e Turma 1 (2025) publicada:**
     - **Estrutura da página:** reorganizada em **Turma 2 · 2026** (5 galerias: Aulas e visitas + 4 alunos) e **Turma 1 · 2025** (2 galerias: Aulas e oficinas + Luiz Renato), com 7 galerias e **59 imagens**. Hero, estatísticas, "Sobre o curso", navegação por turma/galeria e meta tags atualizados para 2025–2026. Sem links para `/curriculo` (mantida a decisão de LGPD).
     - **Novas galerias e curadoria:** "Aulas e visitas" (Turma 2, 7 imagens: 3 de aula de 20/02, 3 da visita técnica de 24/02 e 1 de 27/02/2026); "Aulas e oficinas" (Turma 1, 12 imagens: estúdio, edição, oficina de conteúdo e visita ao Espaço Canon); "Luiz Renato Justo Daniel" (Turma 1, 8 de 133 imagens da pasta individual). Os portfólios de Carolina, Gustavo, Lucas e Patrick permanecem como estavam.
