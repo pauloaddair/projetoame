@@ -17,6 +17,12 @@ relacionados:
 
 # Histórico de Trabalho - Projeto AME
 
+- **20/12/2026 (4) - Correção de warning de sessão em páginas públicas (`include/header.php`):**
+    - **Problema:** `/nossaatuacao` e `/cadastro` exibiam no topo `Warning: Undefined array key "nome" in /home/projetoame/public_html/include/header.php on line 60`, causado pela leitura direta de `$_SESSION['nome']` sem verificar se a chave existe (sessão de visitante). Evidenciado por print do Paulo em 20/12/2026.
+    - **Correção:** o teste `If ($_SESSION['nome']<>"")` foi trocado por `if (!empty($_SESSION['nome']))`, mantendo o fallback "Visitante" e o `isset` já existente para `profile`.
+    - **Verificação:** `php -l` limpo; deploy via SCP na VPS1 com backup em `/home/projetoame/backups/header_warning_20261220/`, SHA-256 `022ab2c7a865799526abcc37a3bfd8d136ee3634b18d716d44e038bac2b12738` e conferência em produção: `https://projetoame.org/nossaatuacao` e `https://projetoame.org/cadastro` retornam HTTP 200, **0 warnings**, **0 "Undefined array key"**, "Visitante" preservado. Commit `e5bc70dd` no branch `staging` (push OK).
+    - **Observação:** o PHP-FPM global está com `display_errors = On` em `/etc/php/8.3/fpm/php.ini`; por isso warnings de PHP aparecem no navegador. Não alterei essa configuração global nesta sessão; recomendo desligá-la em produção (registrando em log) em uma janela própria.
+
 - **20/12/2026 (3) - Capa oficial do 2º Encontro aplicada na escala e na landing page:**
     - **Arte:** `Ativos/Encontro_Inclusao_Trabalho/Apoio/capas_propostas/proposta_2_congresso_institucional_esg.png` (1600×900, 367.836 bytes, SHA-256 `e03a82efed2994d339df4b3609ab22503bb61dcc918e9c71c4ab2fce02fb9745`) copiada para `VPS/public_html/img/encontro2027_capa.png` e versionada no repositório.
     - **Banco (VPS1):** nova linha em `imagens` — `imagem_id=103`, `url='img/encontro2027_capa.png'`; `eventos_marcados.id=79` atualizado de `imagem_id=1` para `103`. Snapshot do estado anterior em `/home/projetoame/backups/encontro_capa_20261220/db_estado_anterior.json`.
