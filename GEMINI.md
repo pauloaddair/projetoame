@@ -41,7 +41,7 @@ skills:
 | **AGO 2026**    | 🏛️ **Convocada para 17/10/2026 (Híbrida — SENAI / Google Meet)** — Edital publicado em `/edital_ago_2026` em 07/10/2026 |
 | **Governança**  | Estatuto integral (38 arts.) em `ESTATUTO_VIGENTE_TEXTO_INTEGRAL.md` · reforma proposta em `ANALISE_ESTATUTO_E_REFORMA_2026.md` · Edital formal em `EDITAL_CONVOCACAO_AGO_17OUT2026.md` |
 | **Domínios**    | `projetoame.org`, `abiat.org.br`, `projetoame.ong.br`, `projetoame.org.br`, `amedjs.ong.br`, `lovecoffee.ong.br` |
-| **Última Atualização** | 20/12/2026: **Blindagem LGPD de `/curriculo` e `?gerar_pdf=1` (`task_projetoame_12`)**: acesso restrito a usuários autenticados (`HTTP 302` -> `/login?next=...`), isolamento por vínculo em `candidatos_usuarios` para responsáveis (`HTTP 403` contra IDOR), coordenação (`nivel >= 3`) com acesso amplo, CSRF em `POST salvar_detalhes` e `X-Robots-Tag: noindex, nofollow, noarchive`. |
+| **Última Atualização** | 20/12/2026: **Blindagem LGPD de `/curriculo` e `?gerar_pdf=1` (`task_projetoame_12`)**: acesso restrito a usuários autenticados (`HTTP 302` -> `/login?next=...`), isolamento por vínculo em `candidatos_usuarios` para responsáveis (`HTTP 403` contra IDOR), coordenação (`nivel >= 3`) com acesso amplo, CSRF em `POST salvar_detalhes` e `X-Robots-Tag: noindex, nofollow, noarchive`. · **Escala do 2º Encontro (30/01):** evento 79 + 4 turnos criados em produção; `/admin/escala` com filtro/badges por especialidade; painel e `api_escala.php` restritos a sessão `nivel >= 3`. |
 
 ### 🖥️ Ambiente Local (SOHO)
 | Campo         | Valor                                                                   |
@@ -92,9 +92,9 @@ skills:
 | `tools/fotografia/`             | Pipeline Drive → curadoria → WebP e README (origem/arquivo) |
 
 ### 📌 Próximas tarefas (20/12/2026)
-1. `task_ame_09` — Disparar Kit Pré-Recesso do 2º Encontro de Inclusão Através do Trabalho (`30/01/2027`, Auditório Max Schrappe — UNISENAI): voluntários/famílias, formalização LGPD dos 8 pré-confirmados, APS e convites corporativos.
-2. `task_projetoame_09` — Validar com a coordenação e o instrutor do SENAI a autoria/créditos das 32 fotos publicadas em `/fotografia` e o consentimento de imagem de quem aparece nelas.
-3. `task_projetoame_10` — Construir os portfólios individuais dos 4 formandos da Turma 2 ainda sem pasta (Beatriz Vitória, Juliana Bessa, Pedro Cardeal e Rafaela Fiori).
+1. `task_projetoame_13` — Criar perfil restrito de credenciamento (check-in) e leitura de QR por câmera no `/admin/encontro2027`, mantendo o check-in por código/leitor USB para a recepção do 2º Encontro.
+2. `task_encontro_05` — Convocar via ageNET os associados `AMEDJ` e `FOTOGRAFIA` (e a base geral) para declarar disponibilidade nos 4 turnos do evento 79 em `projetoame.org/atendentes`.
+3. `task_encontro_06` — Decidir a janela das inscrições públicas (90 vagas) e, se for 05–12/01/2027, adicionar trava "inscrições abertas" no `/encontro2027`; a página já está publicada e o formulário aceita inscrições.
 
 ---
 
