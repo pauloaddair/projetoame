@@ -66,6 +66,17 @@ if ($parametros[0] === 'escala') {
     $og_title = "2º Encontro de Inclusão Através do Trabalho — Sábado, 30/01/2027";
     $og_description = "Auditório Max Schrappe (UNISENAI Theobaldo de Nigris, SP) • 9h00 às 18h30 • 4 painéis, Entrega dos Certificados 2026, Lançamento 'Eu Sou Feliz' e Happy Hour AME DJs. Inscrições gratuitas (90 vagas).";
     $og_image = "https://projetoame.org/img/ame2023.jpg";
+    require_once __DIR__ . '/include/encontro2027_helpers.php';
+    $enc_cfg_og = encontro2027_load_config();
+    $enc_evento_og = (int)($enc_cfg_og['evento_marcados_id'] ?? 0);
+    if ($enc_evento_og > 0) {
+        $q_enc_img_og = "SELECT i.url FROM eventos_marcados e JOIN imagens i ON e.imagem_id = i.imagem_id WHERE e.id = {$enc_evento_og} LIMIT 1";
+        $r_enc_img_og = mysqli_query($conexao, $q_enc_img_og);
+        if ($r_enc_img_og && ($row_enc_img_og = mysqli_fetch_assoc($r_enc_img_og)) && !empty($row_enc_img_og['url'])) {
+            $enc_img_url_og = trim((string)$row_enc_img_og['url']);
+            $og_image = (strpos($enc_img_url_og, 'http') === 0) ? $enc_img_url_og : 'https://projetoame.org/' . ltrim($enc_img_url_og, '/');
+        }
+    }
     $og_url = "https://projetoame.org/encontro2027";
 } elseif (strtolower($parametros[0]) === 'fotografia') {
     $titulo = "Fotografia Inclusiva — Portfólio das Turmas SENAI 2025–2026 | Projeto A.M.E.";

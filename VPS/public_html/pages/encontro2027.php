@@ -10,6 +10,14 @@ $cfg = encontro2027_load_config();
 $cap = (int)($cfg['capacidade_maxima'] ?? 90);
 $stats = encontro2027_stats($conexao, $cap);
 $eventoEscalaId = (int)($cfg['evento_marcados_id'] ?? 0);
+$eventoImagemUrl = '';
+if ($eventoEscalaId > 0) {
+    $qEventoImagem = "SELECT i.url FROM eventos_marcados e LEFT JOIN imagens i ON e.imagem_id = i.imagem_id WHERE e.id = {$eventoEscalaId} LIMIT 1";
+    $rEventoImagem = mysqli_query($conexao, $qEventoImagem);
+    if ($rEventoImagem && ($rowEventoImagem = mysqli_fetch_assoc($rEventoImagem)) && !empty($rowEventoImagem['url'])) {
+        $eventoImagemUrl = trim((string)$rowEventoImagem['url']);
+    }
+}
 $apiUrl = $GLOBALS['app_web_root'] . 'include/api_encontro2027.php';
 
 $palestrantesPorBloco = [];
@@ -115,6 +123,19 @@ $apoiadoresFormalizados = array_filter($cfg['apoiadores'], function ($a) {
         </div>
     </div>
 </section>
+
+<?php if ($eventoImagemUrl !== ''): ?>
+<div class="container mt-4">
+    <figure class="mb-0 text-center">
+        <img src="<?php echo htmlspecialchars($GLOBALS['app_web_root'] . $eventoImagemUrl); ?>"
+             alt="Capa oficial do 2º Encontro de Inclusão Através do Trabalho — sábado, 30 de janeiro de 2027, Auditório Max Schrappe"
+             class="img-fluid w-100"
+             width="1600" height="900"
+             loading="lazy" decoding="async"
+             style="max-width: 1200px; height: auto; border-radius: 18px; box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);">
+    </figure>
+</div>
+<?php endif; ?>
 
 <div class="container my-5">
 
