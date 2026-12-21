@@ -57,7 +57,7 @@
 					$profile = $_SESSION['profile'];
 				}
 				$nome = "Visitante";
-				If ($_SESSION['nome']<>""){
+				if (!empty($_SESSION['nome'])) {
 					$nome = $_SESSION['nome'];
 				}
 				?>
