@@ -252,6 +252,6 @@ diretrizes_ok: true
 
 ## 🔗 Conexões & Ecossistema
 - **Servidores & Infraestrutura:** [[VPS1_Hostinger]] (Produção Web / MariaDB), [[VPS2_NASANET]] (Evolution GO NETGO1200 / LiteLLM Gateway), [[VPS3_Inferencia]] (Ollama / InsightFace).
-- **Projetos Integrados:** [[PRINTADVISOR]] (Web-to-Print / AlphaGraphics), [[AUTOMACAO]] (Orquestrador e relatórios Eda), [[contacteme]] (Crachás de Identificação), [[cafezinhosocial]] (Doações PIX).
+- **Projetos Integrados:** [[PRINTADVISOR]] (Web-to-Print / AlphaGraphics), [[AUTOMACAO]] (Orquestrador e relatórios Ada), [[contacteme]] (Crachás de Identificação), [[cafezinhosocial]] (Doações PIX).
 - **Documentação do Módulo:** [[REGRAS_DE_NEGOCIO.md]], [[HISTORY.md]], [[docs/UX_PAINEL_DO_RESPONSAVEL_IMPECCABLE.md]].
 
