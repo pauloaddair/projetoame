@@ -193,8 +193,8 @@ $apoiadoresFormalizados = array_filter($cfg['apoiadores'], function ($a) {
                 <p class="text-dark mb-3" style="font-size: 0.95rem;">
                     Lançamento oficial e sessão de autógrafos da obra <strong>"Eu Sou Feliz: A crônica de um coração músico"</strong>, de <strong>Luiz Renato Justo Daniel</strong> (Nova Era Editorial), celebrando autonomia, música e protagonismo.
                 </p>
-                <a href="https://cafezinhosocial.com.br/soufeliz" target="_blank" rel="noopener" class="btn btn-sm btn-primary align-self-start">
-                    Conhecer o Livro & Campanha <i class="fas fa-external-link-alt ml-1"></i>
+                <a href="https://novaeraeditorial.com.br/soufeliz" target="_blank" rel="noopener" class="btn btn-sm btn-primary align-self-start">
+                    Conhecer o Livro &amp; Campanha <i class="fas fa-external-link-alt ml-1"></i>
                 </a>
             </div>
         </div>
@@ -211,7 +211,7 @@ $apoiadoresFormalizados = array_filter($cfg['apoiadores'], function ($a) {
                 </p>
             </div>
             <div class="col-md-4 text-md-right mt-3 mt-md-0">
-                <a href="https://cafezinhosocial.com.br/soufeliz" target="_blank" rel="noopener" class="btn btn-warning text-dark font-weight-bold btn-sm mb-1">
+                <a href="https://cafezinho.social/projetoame" target="_blank" rel="noopener" class="btn btn-warning text-dark font-weight-bold btn-sm mb-1">
                     <i class="fas fa-coffee mr-1"></i>Apoiar via Cafezinho Social
                 </a>
                 <a href="https://virtualbag.com.br/encontro2027" target="_blank" rel="noopener" class="btn btn-outline-primary btn-sm mb-1">
@@ -378,6 +378,11 @@ $apoiadoresFormalizados = array_filter($cfg['apoiadores'], function ($a) {
                             <small class="d-block text-muted mt-1">Apresente na recepção</small>
                         </div>
                     </div>
+                    <div class="alert alert-light border mt-3 mb-0 py-2 px-3 small d-print-none">
+                        <i class="fas fa-heart text-danger mr-1"></i>
+                        <strong>Sua vaga está garantida (evento 100% gratuito).</strong> Quer apoiar a remuneração da equipe A.M.E. que opera o encontro?
+                        <a href="#apoio-pix" class="font-weight-bold text-success ml-1">Contribuir via PIX (doe@projetoame.org)</a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -400,7 +405,7 @@ $apoiadoresFormalizados = array_filter($cfg['apoiadores'], function ($a) {
 
             <div class="card enc27-card p-4 mb-4">
                 <h5 class="font-weight-bold text-dark mb-2"><i class="fas fa-users text-success mr-2"></i>Associados & Escala AME</h5>
-                <p class="small text-muted">Os jovens formados pelo Projeto AME atuam na recepção, atendimento, LOVE Coffee, fotografia e AME DJs.</p>
+                <p class="small text-muted">Os jovens formados pelo Projeto AME atuam na recepção, atendimento, fotografia inclusiva e AME DJs.</p>
                 <a href="<?php echo $GLOBALS['app_web_root']; ?>atendentes" class="btn btn-outline-success btn-sm btn-block mb-2">
                     Declarar Disponibilidade (/atendentes)
                 </a>
@@ -409,6 +414,29 @@ $apoiadoresFormalizados = array_filter($cfg['apoiadores'], function ($a) {
                         Ver Escala do Encontro
                     </a>
                 <?php endif; ?>
+            </div>
+
+            <div id="apoio-pix" class="card enc27-card p-4 mb-4 border-success" style="border-width: 1px;">
+                <span class="badge badge-success mb-2 align-self-start px-2 py-1">EVENTO 100% GRATUITO</span>
+                <h5 class="font-weight-bold text-dark mb-2"><i class="fas fa-heart text-danger mr-2"></i>Apoie a Equipe A.M.E. (PIX)</h5>
+                <p class="small text-muted mb-3">
+                    A entrada é totalmente gratuita e <strong>não depende de doação</strong>. Contribuições voluntárias serão destinadas à remuneração/ajuda de custo dos associados do Projeto A.M.E. escalados na operação do evento e à manutenção das atividades da A.B.I.A.T.
+                </p>
+                <div class="text-center mb-3">
+                    <img src="<?php echo $GLOBALS['app_web_root']; ?>img/pix_doe_projetoame.png" alt="QR Code PIX doe@projetoame.org" class="img-fluid border rounded p-2 bg-white" style="max-width: 180px;">
+                </div>
+                <div class="input-group input-group-sm mb-2">
+                    <input type="text" id="enc27-pix-key" class="form-control bg-light font-weight-bold text-center" value="doe@projetoame.org" readonly>
+                    <div class="input-group-append">
+                        <button type="button" id="enc27-pix-copy" class="btn btn-success font-weight-bold" onclick="(function(btn){ var i=document.getElementById('enc27-pix-key'); if(navigator.clipboard){ navigator.clipboard.writeText(i.value); } else { i.select(); document.execCommand('copy'); } var orig=btn.innerHTML; btn.innerHTML='<i class=\'fas fa-check mr-1\'></i>Copiado!'; setTimeout(function(){ btn.innerHTML=orig; }, 2200); })(this)">
+                            <i class="far fa-copy mr-1"></i>Copiar
+                        </button>
+                    </div>
+                </div>
+                <small class="text-muted d-block text-center mb-2">A.B.I.A.T. • CNPJ 32.131.752/0001-88</small>
+                <a href="https://cafezinho.social/projetoame" target="_blank" rel="noopener" class="btn btn-outline-warning text-dark font-weight-bold btn-sm btn-block">
+                    <i class="fas fa-coffee mr-1"></i>Ou apoie via Cafezinho Social
+                </a>
             </div>
 
             <div class="card enc27-card p-4">
