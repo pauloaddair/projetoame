@@ -78,6 +78,39 @@ $apoiadoresFormalizados = array_filter($cfg['apoiadores'], function ($a) {
     background: #f8fafc;
     padding: 24px;
 }
+@media print {
+    @page { size: A4 portrait; margin: 14mm; }
+    nav, .navbar, footer, .enc27-hero, #enc27-form, #enc27-alert,
+    .enc27-bloco, .col-lg-4, [vw], .vw-plugin-wrapper,
+    #inscricao .card > h3, #inscricao .card > p, #inscricao .card > .alert,
+    .container > .row:not(#inscricao),
+    .container > .mb-5:not(#inscricao),
+    .container > .card,
+    .container > .text-center.border-top {
+        display: none !important;
+    }
+    body, .container, #inscricao, #inscricao .col-lg-8, #inscricao .card {
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 0 0 100% !important;
+        box-shadow: none !important;
+        background: #fff !important;
+    }
+    #enc27-credencial-box {
+        display: block !important;
+        margin: 0 auto !important;
+        padding: 28px !important;
+        border: 2px solid #1e40af !important;
+        background: #fff !important;
+        page-break-inside: avoid;
+    }
+    #cred-qrcode img, #cred-qrcode canvas {
+        width: 180px !important;
+        height: 180px !important;
+    }
+}
 </style>
 
 <section class="enc27-hero text-center">
@@ -357,6 +390,14 @@ $apoiadoresFormalizados = array_filter($cfg['apoiadores'], function ($a) {
 
                 <!-- CREDENCIAL GERADA -->
                 <div id="enc27-credencial-box" class="enc27-credencial mt-4 d-none">
+                    <div class="d-none d-print-block border-bottom pb-3 mb-3">
+                        <div class="text-uppercase font-weight-bold text-primary small">A.B.I.A.T. — Projeto A.M.E. (Atendentes Muito Especiais)</div>
+                        <h3 class="font-weight-bold text-dark mb-1">2º Encontro de Inclusão Através do Trabalho</h3>
+                        <div class="text-muted small">
+                            <strong>Sábado, 30 de janeiro de 2027</strong> • 08h50 às 18h30<br>
+                            Auditório Max Schrappe — UNISENAI Theobaldo de Nigris (Rua Bresser, 2315 – Mooca, São Paulo/SP)
+                        </div>
+                    </div>
                     <div class="row align-items-center">
                         <div class="col-md-8">
                             <span id="cred-status-badge" class="badge badge-success mb-2 px-3 py-1">INSCRIÇÃO CONFIRMADA</span>
@@ -366,7 +407,7 @@ $apoiadoresFormalizados = array_filter($cfg['apoiadores'], function ($a) {
                                 <small class="text-muted d-block">Código de Check-in na Recepção:</small>
                                 <strong id="cred-codigo" class="h4 text-primary font-monospace mb-0"></strong>
                             </div>
-                            <div class="d-flex flex-wrap" style="gap: 8px;">
+                            <div class="d-flex flex-wrap d-print-none" style="gap: 8px;">
                                 <button type="button" onclick="window.print()" class="btn btn-sm btn-outline-primary">
                                     <i class="fas fa-print mr-1"></i>Imprimir / Salvar PDF
                                 </button>
