@@ -273,7 +273,12 @@ $apoiadoresFormalizados = array_filter($cfg['apoiadores'], function ($a) {
         <div class="col-lg-8 mb-4">
             <div class="card enc27-card p-4 p-md-5">
                 <h3 class="font-weight-bold text-dark mb-1">Inscrição Gratuita (90 Lugares)</h3>
-                <p class="text-muted mb-4">Preencha seus dados para emitir na hora sua credencial digital com QR Code.</p>
+                <p class="text-muted mb-3">Preencha seus dados para emitir na hora sua credencial digital com QR Code.</p>
+
+                <div class="alert alert-info py-2 px-3 small mb-4">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    <strong>Associados da Equipe A.M.E.:</strong> quem vai trabalhar na escala (<a href="<?php echo $GLOBALS['app_web_root']; ?>atendentes" class="alert-link">/atendentes</a>) já tem acesso garantido com o crachá da equipe e <strong>não precisa</strong> se inscrever aqui como plateia. Faça a inscrição abaixo apenas para familiares, acompanhantes ou quem virá exclusivamente como público.
+                </div>
 
                 <div id="enc27-alert" class="alert d-none" role="alert"></div>
 
