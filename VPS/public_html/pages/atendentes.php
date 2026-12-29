@@ -93,14 +93,18 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 						$inserir = "INSERT INTO `disponibilidade`(`candidato_id`, `atividade_id`) VALUES (" . intval($row['candidato_id']) . ", " . $horario_id . ")";
 						mysqli_query($conexao, $inserir);
 
-						$query_h = "SELECT eventos_marcados.*, horarios.data_inicio, horarios.data_final FROM eventos_marcados, horarios WHERE eventos_marcados.id = horarios.evento_id AND horario_id = " . $horario_id . " ORDER BY eventos_marcados.nome, horarios.data_inicio;";
+						$query_h = "SELECT eventos_marcados.*, horarios.data_inicio, horarios.data_final, horarios.tipo FROM eventos_marcados, horarios WHERE eventos_marcados.id = horarios.evento_id AND horario_id = " . $horario_id . " ORDER BY eventos_marcados.nome, horarios.data_inicio;";
 						$resp_h = mysqli_query($conexao, $query_h);
 						if ($resp_h && mysqli_num_rows($resp_h) > 0) {
 							$ativ = mysqli_fetch_assoc($resp_h);
 							if ($ev !== $ativ['nome']) {
 								$body .= '<strong style="color: #333;">Evento: ' . htmlspecialchars($ativ['nome']) . '</strong><br>';
 							}
-							$body .= 'Dia: ' . date("d/m/Y, D", strtotime($ativ['data_inicio'])) . ' das ' . date("H:i", strtotime($ativ['data_inicio'])) . ' às ' . date("H:i", strtotime($ativ['data_final'])) . '<br>';
+							$dias_pt = ['Sun'=>'Dom','Mon'=>'Seg','Tue'=>'Ter','Wed'=>'Qua','Thu'=>'Qui','Fri'=>'Sex','Sat'=>'Sáb'];
+							$ts_ini = strtotime($ativ['data_inicio']);
+							$dia_sem = $dias_pt[date('D', $ts_ini)] ?? date('D', $ts_ini);
+							$funcao = !empty($ativ['tipo']) ? ' &bull; <strong>' . htmlspecialchars($ativ['tipo']) . '</strong>' : '';
+							$body .= 'Dia: ' . date("d/m/Y", $ts_ini) . ' (' . $dia_sem . ')' . $funcao . ' — das ' . date("H:i", $ts_ini) . ' às ' . date("H:i", strtotime($ativ['data_final'])) . '<br>';
 							$ev = $ativ['nome'];
 						}
 					}
