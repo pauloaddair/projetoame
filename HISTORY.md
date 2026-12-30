@@ -17,6 +17,16 @@ relacionados:
 
 # Histórico de Trabalho - Projeto AME
 
+## rodada-[2026-12-30] Projeto Verão (Cartilha T21, PDF MS + Botão de Ajuda GPS em Eventos) | `AGY+Neon-medium`
+- **Evolução editorial e de acessibilidade:** substituída a expressão alarmista "Calor Extremo" por **Projeto Verão** (rota principal `/projeto-verao`, mantendo aliases `/verao`, `/calor-extremo` e `/cartilha-calor`) para evitar gatilhos de pânico em pessoas com T21; capa ilustrada com a arte oficial solar **"Sorria, é contagiante!"** do `KIT-AlphaGraphics` (`tools/cartilha_verao/capa_sorria_verao.jpg` e OpenGraph em `VPS/public_html/img/projeto_verao_og.jpg`).
+- **Entregáveis finais:**
+  - **Cartilha Projeto Verão (12 páginas A4, múltiplo de 4 para impressão AlphaGraphics):** `VPS/public_html/docs/cartilha-projeto-verao-t21-projeto-ame.pdf` (2,89 MB; fonte editável em `tools/cartilha_verao/cartilha_projeto_verao_t21.html`), com Parte 1 em Linguagem Simples, Parte 2 clínica T21 (hidratação ativa, cardiopatias, vias aéreas/sono, hipotonia, otites de verão/praia/piscina/UV50+, pele/olhos/sensorial, tireoide/medicações, eventos, dengue/repelente, chuvas, 7 pilares MS e urgência 192/193/199) e contracapa com slot reservado para patrocinador gráfico.
+  - **PDF oficial do Ministério da Saúde disponibilizado na íntegra:** `VPS/public_html/docs/cartilha-ministerio-saude-calor-extremo-2026.pdf` (687 KB).
+  - **Página `/projeto-verao` + Botão de Ajuda Rápida com GPS em Eventos:** `VPS/public_html/pages/projeto_verao.php` + endpoint seguro `VPS/public_html/include/api_projeto_verao_sos.php` + modelo `VPS/public_html/data/projeto_verao_config.example.json` (zero credencial hardcoded no Git). Envia alerta via Evolution GO (`GONET1200`) com nome, situação em linguagem simples, referência opcional e link Google Maps da localização GPS, com CSRF, rate limit (45s), log local e fallback automático via `wa.me` + `tel:192`.
+  - **Rascunho de post para WordPress (`projetoame.org/home`):** `apoio/artigo_projeto_verao_t21.md`.
+- **Verificação:** `php -l` sem erros em `index.php`, `pages/projeto_verao.php` e `include/api_projeto_verao_sos.php`; inspeção visual da capa e páginas do PDF confirmando 12 páginas sem cortes.
+- **Status:** Commitado em `staging` (aguardando revisão voluntária via Regina, eventual logo da AlphaGraphics e configuração do `projeto_verao_config.json` na VPS1 antes do deploy).
+
 ## rodada-[2026-12-30] Cartilha Calor Extremo & Verão (T21 + Responsáveis) | `AGY+Neon-medium`
 - **Contexto:** Adaptação educativa da cartilha oficial *Série Saúde nas Emergências: Calor Extremo* (Ministério da Saúde / SUS, 1ª ed., dez/2026) voltada a pessoas com T21 (Síndrome de Down), famílias, responsáveis, educadores e equipes de eventos do Projeto A.M.E., incluindo dicas extras de verão no Brasil e espaço na contracapa para possível apoio gráfico (AlphaGraphics) no 2º Encontro (30/01/2027).
 - **Entregáveis criados:**

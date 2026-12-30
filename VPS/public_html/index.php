@@ -84,12 +84,12 @@ if ($parametros[0] === 'escala') {
     $og_description = "Portfólio do Curso de Fotografia Profissional da Faculdade SENAI Theobaldo de Nigris: turmas de 2025 e 2026 do Projeto A.M.E., com registros de aulas, visitas técnicas e trabalhos dos alunos.";
     $og_image = "https://projetoame.org/img/portfolio/fotografia/2026/og-fotografia.jpg";
     $og_url = "https://projetoame.org/fotografia";
-} elseif (in_array(strtolower($parametros[0]), ['calor-extremo', 'calor_extremo', 'cartilha-calor'], true)) {
-    $titulo = "Calor Extremo & Verão — Guia para Pessoas com T21 e Responsáveis | Projeto A.M.E.";
-    $og_title = "Cartilha Calor Extremo & Verão para Pessoas com T21 e Responsáveis";
-    $og_description = "Guia gratuito em linguagem simples e orientações práticas para famílias, educadores e equipes de eventos. Adaptado da cartilha do Ministério da Saúde (dez/2026) pelo Projeto A.M.E.";
-    $og_image = "https://projetoame.org/img/ame2024.jpg";
-    $og_url = "https://projetoame.org/calor-extremo";
+} elseif (in_array(strtolower($parametros[0]), ['projeto-verao', 'projeto_verao', 'verao', 'calor-extremo', 'calor_extremo', 'cartilha-calor'], true)) {
+    $titulo = "Projeto Verão — Guia de Cuidados para Pessoas com T21 e Responsáveis | Projeto A.M.E.";
+    $og_title = "Projeto Verão — Guia de Cuidados para Pessoas com T21 e Responsáveis";
+    $og_description = "Cartilha gratuita em linguagem simples, cuidados específicos na T21, cartilha oficial do Ministério da Saúde e botão de apoio rápido em eventos do Projeto A.M.E.";
+    $og_image = "https://projetoame.org/img/projeto_verao_og.jpg";
+    $og_url = "https://projetoame.org/projeto-verao";
 }
 
 $rota_limpa = preg_replace('/[^a-zA-Z0-9_\-]/', '', $parametros[0]);
@@ -147,8 +147,8 @@ if (in_array($rota_limpa, $paginas_sem_template)) {
             $rota_alvo = 'adminnovaatividade';
         } elseif (in_array(strtolower($rota_alvo), ['encontro', '2encontro'], true)) {
             $rota_alvo = 'encontro2027';
-        } elseif (in_array(strtolower($rota_alvo), ['cartilha-calor', 'calor-extremo'], true)) {
-            $rota_alvo = 'calor_extremo';
+        } elseif (in_array(strtolower($rota_alvo), ['projeto-verao', 'verao', 'cartilha-calor', 'calor-extremo', 'calor_extremo'], true)) {
+            $rota_alvo = 'projeto_verao';
         }
         
         $candidatos_publico = [
