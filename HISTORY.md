@@ -17,6 +17,15 @@ relacionados:
 
 # Histórico de Trabalho - Projeto AME
 
+## rodada-[2026-12-30] Cartilha Calor Extremo & Verão (T21 + Responsáveis) | `AGY+Neon-medium`
+- **Contexto:** Adaptação educativa da cartilha oficial *Série Saúde nas Emergências: Calor Extremo* (Ministério da Saúde / SUS, 1ª ed., dez/2026) voltada a pessoas com T21 (Síndrome de Down), famílias, responsáveis, educadores e equipes de eventos do Projeto A.M.E., incluindo dicas extras de verão no Brasil e espaço na contracapa para possível apoio gráfico (AlphaGraphics) no 2º Encontro (30/01/2027).
+- **Entregáveis criados:**
+  - **PDF diagramado (12 páginas A4, múltiplo de 4 para impressão gráfica):** `VPS/public_html/docs/cartilha-calor-extremo-t21-projeto-ame.pdf` (1,09 MB), gerado a partir do fonte editável `tools/cartilha_calor/cartilha_calor_extremo_t21.html` via Edge headless (`--print-to-pdf`). Contém Parte 1 em Linguagem Simples (págs. 3–4), Parte 2 para famílias/responsáveis/monitores (hidratação ativa, cardiopatias congênitas, vias aéreas/sono, hipotonia, otite de verão/praia/piscina, pele/olhos/sensibilidade sensorial, tireoide/medicações, rotina em feiras/eventos, dengue/repelente, chuvas, 7 pilares MS e protocolo de emergência 192/193/199) e contracapa com slot reservado para patrocinador gráfico.
+  - **Página web dedicada (`/calor-extremo`):** `VPS/public_html/pages/calor_extremo.php` + meta tags OpenGraph e alias (`/cartilha-calor`) em `VPS/public_html/index.php`, com leitura acessível, botão de download do PDF e compartilhamento direto no WhatsApp.
+  - **Rascunho de post para WordPress (`projetoame.org/home`):** `apoio/artigo_cartilha_calor_extremo_t21.md` (frontmatter completo + prompt de imagem).
+- **Verificação:** `php -l` sem erros em `index.php` e `pages/calor_extremo.php`; inspeção visual das 12 páginas do PDF confirmando ausência de cortes/overflow.
+- **Status:** Commitado na branch `staging` (aguardando revisão de profissional voluntária via Regina e eventual inserção de logo da AlphaGraphics antes do deploy em produção).
+
 - **20/12/2026 (4) - Correção de warning de sessão em páginas públicas (`include/header.php`):**
     - **Problema:** `/nossaatuacao` e `/cadastro` exibiam no topo `Warning: Undefined array key "nome" in /home/projetoame/public_html/include/header.php on line 60`, causado pela leitura direta de `$_SESSION['nome']` sem verificar se a chave existe (sessão de visitante). Evidenciado por print do Paulo em 20/12/2026.
     - **Correção:** o teste `If ($_SESSION['nome']<>"")` foi trocado por `if (!empty($_SESSION['nome']))`, mantendo o fallback "Visitante" e o `isset` já existente para `profile`.

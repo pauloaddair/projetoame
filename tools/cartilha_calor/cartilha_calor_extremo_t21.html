@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Calor Extremo — Guia para Pessoas com T21 e Responsáveis | Projeto A.M.E.</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --ame-navy: #12284c;
+    --ame-blue: #1d4ed8;
+    --ame-green: #15803d;
+    --ame-amber: #d97706;
+    --ame-red: #b91c1c;
+    --sun-orange: #e05a1e;
+    --sun-warm: #f59e0b;
+    --sun-soft: #fff7ed;
+    --sun-border: #fed7aa;
+    --sky-soft: #eff6ff;
+    --sky-border: #bfdbfe;
+    --mint-soft: #f0fdf4;
+    --mint-border: #bbf7d0;
+    --rose-soft: #fef2f2;
+    --rose-border: #fecaca;
+    --ink: #1e293b;
+    --muted: #475569;
+    --paper: #ffffff;
+    --line: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: #e2e8f0;
+    line-height: 1.48;
+    font-size: 10.2pt;
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Running Header & Footer for interior pages */
+  .page-header {
+    height: 16mm;
+    padding: 0 16mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5pt solid var(--sun-border);
+    background: linear-gradient(90deg, #fffaf3 0%, #ffffff 100%);
+    flex-shrink: 0;
+  }
+
+  .page-header .series {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sun-orange);
+  }
+
+  .page-header .brand-mini {
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: var(--ame-navy);
+  }
+
+  .ame-a { color: #16a34a; }
+  .ame-m { color: #d97706; }
+  .ame-e { color: #dc2626; }
+
+  .page-body {
+    flex: 1;
+    padding: 9mm 16mm 8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5mm;
+  }
+
+  .page-footer {
+    height: 12mm;
+    padding: 0 16mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1pt solid var(--line);
+    font-size: 7.8pt;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+
+  .page-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 7mm;
+    height: 6mm;
+    padding: 0 2mm;
+    border-radius: 3mm;
+    background: var(--ame-navy);
+    color: #fff;
+    font-weight: 700;
+    font-size: 8pt;
+  }
+
+  /* Typography */
+  .section-kicker {
+    display: inline-block;
+    font-size: 7.8pt;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 1.4mm 3.2mm;
+    border-radius: 999px;
+    background: var(--sun-soft);
+    color: var(--sun-orange);
+    border: 1pt solid var(--sun-border);
+    align-self: flex-start;
+  }
+
+  .section-kicker.navy {
+    background: var(--sky-soft);
+    color: var(--ame-navy);
+    border-color: var(--sky-border);
+  }
+
+  .section-kicker.green {
+    background: var(--mint-soft);
+    color: var(--ame-green);
+    border-color: var(--mint-border);
+  }
+
+  .section-kicker.red {
+    background: var(--rose-soft);
+    color: var(--ame-red);
+    border-color: var(--rose-border);
+  }
+
+  h1.page-title {
+    font-size: 20pt;
+    line-height: 1.15;
+    font-weight: 800;
+    color: var(--ame-navy);
+    letter-spacing: -0.02em;
+  }
+
+  h2.sub-title {
+    font-size: 12pt;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--ame-navy);
+    margin-bottom: 1.5mm;
+  }
+
+  p.lead {
+    font-size: 10.6pt;
+    color: #334155;
+    line-height: 1.52;
+  }
+
+  /* Cards & Boxes */
+  .card {
+    border: 1pt solid var(--line);
+    border-radius: 4mm;
+    padding: 4.5mm 5mm;
+    background: #ffffff;
+  }
+
+  .card.warm {
+    background: var(--sun-soft);
+    border-color: var(--sun-border);
+  }
+
+  .card.sky {
+    background: var(--sky-soft);
+    border-color: var(--sky-border);
+  }
+
+  .card.mint {
+    background: var(--mint-soft);
+    border-color: var(--mint-border);
+  }
+
+  .card.rose {
+    background: var(--rose-soft);
+    border-color: var(--rose-border);
+  }
+
+  .card.navy {
+    background: var(--ame-navy);
+    border-color: var(--ame-navy);
+    color: #ffffff;
+  }
+
+  .card.navy h2, .card.navy h3, .card.navy strong {
+    color: #ffffff;
+  }
+
+  .card.navy p, .card.navy li {
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4mm;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 3.5mm;
+  }
+
+  .icon-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 4mm;
+  }
+
+  .icon-badge {
+    width: 11mm;
+    height: 11mm;
+    border-radius: 3mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: var(--sun-soft);
+    border: 1pt solid var(--sun-border);
+  }
+
+  .icon-badge.navy {
+    background: #e0ecff;
+    border-color: var(--sky-border);
+  }
+
+  .icon-badge.green {
+    background: #dcfce7;
+    border-color: var(--mint-border);
+  }
+
+  .icon-badge.red {
+    background: #fee2e2;
+    border-color: var(--rose-border);
+  }
+
+  .icon-badge svg {
+    width: 6.2mm;
+    height: 6.2mm;
+  }
+
+  ul.clean {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+  }
+
+  ul.clean li {
+    position: relative;
+    padding-left: 4.8mm;
+    font-size: 9.8pt;
+    line-height: 1.44;
+  }
+
+  ul.clean li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2.1mm;
+    width: 2.1mm;
+    height: 2.1mm;
+    border-radius: 50%;
+    background: var(--sun-orange);
+  }
+
+  ul.clean.navy li::before { background: var(--ame-blue); }
+  ul.clean.green li::before { background: var(--ame-green); }
+  ul.clean.red li::before { background: var(--ame-red); }
+  ul.clean.white li::before { background: var(--sun-warm); }
+
+  /* Easy Read (Linguagem Simples) */
+  .easy-card {
+    border: 1.5pt solid var(--sun-border);
+    border-radius: 4.5mm;
+    padding: 4.2mm 5mm;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 4.5mm;
+  }
+
+  .easy-num {
+    width: 12mm;
+    height: 12mm;
+    border-radius: 50%;
+    background: var(--sun-orange);
+    color: #fff;
+    font-size: 14pt;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .easy-card h3 {
+    font-size: 12.2pt;
+    font-weight: 800;
+    color: var(--ame-navy);
+    margin-bottom: 0.8mm;
+  }
+
+  .easy-card p {
+    font-size: 10.6pt;
+    color: #334155;
+    line-height: 1.4;
+  }
+
+  /* Cover Page */
+  .cover {
+    background: linear-gradient(155deg, #12284c 0%, #193769 52%, #c2410c 100%);
+    color: #ffffff;
+    padding: 16mm;
+    justify-content: space-between;
+  }
+
+  .cover-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1pt solid rgba(255, 255, 255, 0.22);
+    padding-bottom: 5mm;
+  }
+
+  .cover-pill {
+    display: inline-block;
+    padding: 2mm 4mm;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1pt solid rgba(255, 255, 255, 0.3);
+    font-size: 8.2pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cover-brand {
+    text-align: right;
+    font-size: 11pt;
+    font-weight: 800;
+  }
+
+  .cover-brand small {
+    display: block;
+    font-size: 7.5pt;
+    font-weight: 500;
+    opacity: 0.82;
+    letter-spacing: 0.04em;
+  }
+
+  .cover-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 6mm;
+    margin: 6mm 0;
+  }
+
+  .cover-art {
+    width: 100%;
+    height: 76mm;
+    border-radius: 6mm;
+    background: linear-gradient(135deg, #ea580c 0%, #f59e0b 55%, #fde68a 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+  }
+
+  .cover-title {
+    font-size: 40pt;
+    line-height: 1.02;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #ffffff;
+  }
+
+  .cover-title span {
+    color: #fde68a;
+  }
+
+  .cover-subtitle {
+    font-size: 14pt;
+    line-height: 1.38;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.94);
+    max-width: 165mm;
+  }
+
+  .cover-badges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3.5mm;
+    margin-top: 2mm;
+  }
+
+  .cover-badge {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1pt solid rgba(255, 255, 255, 0.24);
+    border-radius: 3.5mm;
+    padding: 3.5mm 4mm;
+  }
+
+  .cover-badge strong {
+    display: block;
+    font-size: 9.2pt;
+    color: #fde68a;
+    margin-bottom: 1mm;
+  }
+
+  .cover-badge span {
+    font-size: 8.4pt;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .cover-footer {
+    border-top: 1pt solid rgba(255, 255, 255, 0.24);
+    padding-top: 4.5mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 8.3pt;
+    color: rgba(255, 255, 255, 0.86);
+  }
+
+  /* Emergency Numbers */
+  .emergency-num-card {
+    border-radius: 4.5mm;
+    padding: 5mm 4mm;
+    text-align: center;
+    background: #ffffff;
+    border: 1.8pt solid var(--ame-red);
+  }
+
+  .emergency-num-card .dial {
+    font-size: 28pt;
+    font-weight: 800;
+    color: var(--ame-red);
+    line-height: 1;
+    margin-bottom: 1.5mm;
+  }
+
+  .emergency-num-card .label {
+    font-size: 10pt;
+    font-weight: 800;
+    color: var(--ame-navy);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .emergency-num-card .desc {
+    font-size: 8.2pt;
+    color: var(--muted);
+    margin-top: 1mm;
+  }
+
+  /* Sponsor placeholder on back cover */
+  .sponsor-box {
+    border: 1.5pt dashed #94a3b8;
+    border-radius: 4.5mm;
+    padding: 6mm;
+    background: #f8fafc;
+    text-align: center;
+  }
+
+  .sponsor-box .sponsor-tag {
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 2mm;
+  }
+
+  .sponsor-box .sponsor-slot {
+    height: 22mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    font-size: 9.5pt;
+    font-weight: 600;
+  }
+
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 2.8mm;
+    padding: 2.6mm 3.5mm;
+    border-radius: 3mm;
+    background: #ffffff;
+    border: 1pt solid var(--sun-border);
+    font-size: 9.8pt;
+    font-weight: 600;
+    color: var(--ame-navy);
+  }
+
+  .check-box {
+    width: 4.5mm;
+    height: 4.5mm;
+    border-radius: 1.2mm;
+    border: 1.5pt solid var(--sun-orange);
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PÁGINA 1: CAPA ==================== -->
+<section class="page cover">
+  <div class="cover-top">
+    <div class="cover-pill">Guia de Saúde, Cuidado e Autonomia • Edição 2027</div>
+    <div class="cover-brand">
+      PROJETO <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.
+      <small>A.B.I.A.T. • Inclusão Através do Trabalho</small>
+    </div>
+  </div>
+
+  <div class="cover-hero">
+    <div class="cover-art">
+      <svg viewBox="0 0 640 260" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fffbeb" stop-opacity="0.95"/>
+            <stop offset="55%" stop-color="#fde68a" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Decorative diagonal lines -->
+        <g stroke="#ffffff" stroke-opacity="0.16" stroke-width="2">
+          <line x1="20" y1="260" x2="140" y2="0"/>
+          <line x1="45" y1="260" x2="165" y2="0"/>
+          <line x1="70" y1="260" x2="190" y2="0"/>
+          <line x1="470" y1="260" x2="590" y2="0"/>
+          <line x1="495" y1="260" x2="615" y2="0"/>
+          <line x1="520" y1="260" x2="640" y2="0"/>
+        </g>
+        <!-- Sun glow & circle -->
+        <circle cx="320" cy="130" r="108" fill="url(#sunGlow)"/>
+        <circle cx="320" cy="130" r="56" fill="#fffbeb"/>
+        <!-- Water drop left -->
+        <g transform="translate(150, 92)">
+          <circle cx="34" cy="38" r="36" fill="#12284c" fill-opacity="0.88"/>
+          <path d="M34 15 C34 15 18 35 18 46 C18 55 25 61 34 61 C43 61 50 55 50 46 C50 35 34 15 34 15 Z" fill="#60a5fa"/>
+          <path d="M27 45 C27 49 29 52 33 53" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </g>
+        <!-- Heart/care right -->
+        <g transform="translate(422, 92)">
+          <circle cx="34" cy="38" r="36" fill="#12284c" fill-opacity="0.88"/>
+          <path d="M34 56 L20 43 C15 38 15 30 20 25 C25 21 31 22 34 27 C37 22 43 21 48 25 C53 30 53 38 48 43 Z" fill="#fbbf24"/>
+        </g>
+        <!-- Heat waves -->
+        <path d="M225 218 Q245 204 265 218 T305 218 T345 218 T385 218 T415 218" stroke="#12284c" stroke-width="4" stroke-linecap="round" fill="none" stroke-opacity="0.45"/>
+      </svg>
+    </div>
+
+    <div>
+      <div class="cover-title">CALOR<br><span>EXTREMO</span></div>
+      <div class="cover-subtitle" style="margin-top: 4mm;">
+        Cartilha prática de cuidados para pessoas com <strong>T21 (Síndrome de Down)</strong>, famílias, responsáveis, educadores e equipes de eventos.
+      </div>
+    </div>
+
+    <div class="cover-badges">
+      <div class="cover-badge">
+        <strong>Linguagem Simples</strong>
+        <span>Seção direta e visual para a própria pessoa com T21 cuidar de si com autonomia.</span>
+      </div>
+      <div class="cover-badge">
+        <strong>Atenção Clínica T21</strong>
+        <span>Hidratação ativa, cardiopatias, vias aéreas, pele sensível e medicações contínuas.</span>
+      </div>
+      <div class="cover-badge">
+        <strong>Rotina &amp; Eventos</strong>
+        <span>Orientações práticas para casa, escola, transporte, cursos e trabalho em feiras.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div>
+      <strong>Adaptação educativa:</strong> Baseada na <em>Série Saúde nas Emergências: Calor Extremo</em><br>
+      Ministério da Saúde / SUS (Volume 1, 1ª edição, Dezembro de 2026)
+    </div>
+    <div style="text-align: right;">
+      <strong>projetoame.org/calor-extremo</strong><br>
+      2º Encontro de Inclusão Através do Trabalho
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 2: APRESENTAÇÃO E O QUE É ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="series">Cartilha Calor Extremo • T21 e Responsáveis</span>
+    <span class="brand-mini">Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.</span>
+  </div>
+
+  <div class="page-body">
+    <span class="section-kicker">Apresentação</span>
+    <h1 class="page-title">Por que fizemos esta cartilha?</h1>
+    <p class="lead">
+      As ondas de calor estão cada vez mais frequentes e intensas no Brasil. No <strong>Projeto A.M.E. (A.B.I.A.T.)</strong>, acreditamos que <strong>inclusão verdadeira caminha junto com cuidado, informação acessível e autonomia</strong>. A partir da cartilha oficial do Ministério da Saúde (dez/2026), preparamos este material sob medida para pessoas com Trissomia do 21 (T21), seus familiares, responsáveis, professores e monitores.
+    </p>
+
+    <div class="card sky">
+      <h2 class="sub-title">Como usar este guia</h2>
+      <div class="grid-2" style="margin-top: 2mm;">
+        <div>
+          <strong style="color: var(--sun-orange);">Parte 1 (Páginas 3 e 4) — Linguagem Simples</strong>
+          <p style="font-size: 9.5pt; margin-top: 1mm;">Escrita diretamente para a pessoa com T21, com frases curtas, ícones claros e um checklist prático para o dia a dia.</p>
+        </div>
+        <div>
+          <strong style="color: var(--ame-navy);">Parte 2 (Páginas 5 a 11) — Responsáveis e Equipes</strong>
+          <p style="font-size: 9.5pt; margin-top: 1mm;">Orientações específicas sobre saúde na T21, sinais precoces, rotina em casa e em eventos, e protocolo de emergência.</p>
+        </div>
+      </div>
+    </div>
+
+    <span class="section-kicker" style="margin-top: 1mm;">Entendendo o cenário</span>
+    <h2 class="sub-title" style="font-size: 14pt;">O que é calor extremo e onda de calor?</h2>
+
+    <div class="grid-2">
+      <div class="card warm">
+        <div class="icon-row">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e05a1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+          </div>
+          <div>
+            <strong style="color: var(--ame-navy);">Onda de calor</strong>
+            <p style="font-size: 9.5pt; margin-top: 1mm;">Acontece quando as temperaturas ficam muito acima do normal para a região por vários dias seguidos, incluindo noites muito quentes que dificultam o descanso do corpo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card warm">
+        <div class="icon-row">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e05a1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="10" width="6" height="11"/><rect x="10" y="5" width="6" height="16"/><rect x="17" y="12" width="4" height="9"/></svg>
+          </div>
+          <div>
+            <strong style="color: var(--ame-navy);">Ilha de calor nas cidades</strong>
+            <p style="font-size: 9.5pt; margin-top: 1mm;">Asfalto, prédios e concreto absorvem calor durante o dia e o liberam lentamente à noite, deixando áreas urbanas bem mais quentes do que regiões arborizadas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <strong style="color: var(--ame-navy);">Baixa umidade do ar</strong>
+        <p style="font-size: 9.5pt; margin-top: 1mm;">Quando o ar fica muito seco, a pele e os lábios ressecam, os olhos irritam e as vias respiratórias ficam mais vulneráveis a infecções, rinite e sangramentos nasais.</p>
+      </div>
+      <div class="card">
+        <strong style="color: var(--ame-navy);">Calor + ar seco + fumaça</strong>
+        <p style="font-size: 9.5pt; margin-top: 1mm;">Em períodos de queimadas ou poeira intensa, a soma de calor, ar seco e fumaça exige atenção redobrada — especialmente para quem tem sensibilidade respiratória ou cardiopatia.</p>
+      </div>
+    </div>
+
+    <div class="card navy" style="margin-top: auto;">
+      <p style="font-size: 9.6pt;">
+        <strong>Lembrete do Ministério da Saúde:</strong> Pessoas com deficiência, crianças menores de 5 anos, pessoas idosas, gestantes e quem convive com doenças cardíacas, respiratórias, renais, diabetes ou transtornos mentais fazem parte dos <strong>grupos que precisam de proteção prioritária</strong> durante ondas de calor.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Projeto A.M.E. (A.B.I.A.T.) • projetoame.org/calor-extremo</span>
+    <span class="page-num">2</span>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 3: PARTE 1 - LINGUAGEM SIMPLES ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="series">Parte 1 • Linguagem Simples (Para você com T21)</span>
+    <span class="brand-mini">Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.</span>
+  </div>
+
+  <div class="page-body">
+    <span class="section-kicker green">Leitura Fácil • Autonomia</span>
+    <h1 class="page-title">Como eu me cuido nos dias muito quentes</h1>
+    <p class="lead">
+      Quando faz muito calor, o nosso corpo trabalha mais forte para ficar fresco. Seguindo estes <strong>5 passos simples</strong>, você fica bem, com energia e segurança em casa, na escola, nos cursos e no trabalho!
+    </p>
+
+    <div class="easy-card">
+      <div class="easy-num">1</div>
+      <div>
+        <h3>Beba água o tempo todo — mesmo sem sede</h3>
+        <p>Leve sempre sua garrafinha de água. Dê vários goles ao longo do dia. Evite refrigerantes, bebidas muito doces ou com muito café, pois eles não hidratam tão bem quanto a água.</p>
+      </div>
+    </div>
+
+    <div class="easy-card">
+      <div class="easy-num" style="background: var(--ame-blue);">2</div>
+      <div>
+        <h3>Use roupas leves, claras e confortáveis</h3>
+        <p>Prefira camisetas de algodão, folgadas e de cores claras. Ao sair no sol, use boné, chapéu ou sombrinha, passe protetor solar e, se gostar, use óculos escuros.</p>
+      </div>
+    </div>
+
+    <div class="easy-card">
+      <div class="easy-num" style="background: var(--ame-green);">3</div>
+      <div>
+        <h3>Procure a sombra e lugares frescos</h3>
+        <p>Entre 10h da manhã e 4h da tarde o sol é mais forte. Nesse horário, evite correr no sol ou ficar muito tempo na rua. Prefira lugares com sombra, ventilador ou ar-condicionado.</p>
+      </div>
+    </div>
+
+    <div class="easy-card">
+      <div class="easy-num" style="background: var(--sun-warm);">4</div>
+      <div>
+        <h3>Coma alimentos leves e fresquinhos</h3>
+        <p>Nos dias de calor, frutas (como melancia, melão, laranja e maçã) e saladas fazem muito bem. Comidas muito pesadas ou gordurosas podem dar sono e mal-estar.</p>
+      </div>
+    </div>
+
+    <div class="easy-card">
+      <div class="easy-num" style="background: #0284c7;">5</div>
+      <div>
+        <h3>Refresque o corpo e cuide da pele</h3>
+        <p>Tomar um banho fresquinho ajuda muito a aliviar o calor. Se o nariz ficar seco, peça ajuda para passar soro fisiológico. E nunca entre sozinho em piscina, rio ou mar.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Parte 1 • Linguagem Simples — Projeto A.M.E.</span>
+    <span class="page-num">3</span>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 4: PARTE 1 (CONT.) - PEDIR AJUDA & MOCHILA ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="series">Parte 1 • Linguagem Simples (Para você com T21)</span>
+    <span class="brand-mini">Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.</span>
+  </div>
+
+  <div class="page-body">
+    <span class="section-kicker red">Sinais do seu corpo</span>
+    <h1 class="page-title">Quando devo parar e pedir ajuda?</h1>
+    <p class="lead">
+      O seu corpo dá avisos quando está sofrendo com o calor. Se você sentir qualquer um destes sinais, <strong>pare o que estiver fazendo e avise na hora</strong> um familiar, professor, colega ou monitor:
+    </p>
+
+    <div class="grid-2">
+      <div class="card rose">
+        <strong style="color: var(--ame-red); font-size: 11pt;">Dor de cabeça ou tontura</strong>
+        <p style="font-size: 9.8pt; margin-top: 1.5mm;">Sensação de cabeça pesada, vista escurecendo ou tudo girando.</p>
+      </div>
+      <div class="card rose">
+        <strong style="color: var(--ame-red); font-size: 11pt;">Cansaço forte ou fraqueza</strong>
+        <p style="font-size: 9.8pt; margin-top: 1.5mm;">Pernas fracas, muito sono de repente ou vontade de sentar no chão.</p>
+      </div>
+      <div class="card rose">
+        <strong style="color: var(--ame-red); font-size: 11pt;">Boca muito seca ou enjoo</strong>
+        <p style="font-size: 9.8pt; margin-top: 1.5mm;">Muita sede, vontade de vomitar, dor na barriga ou xixi bem escuro.</p>
+      </div>
+      <div class="card rose">
+        <strong style="color: var(--ame-red); font-size: 11pt;">Coração acelerado ou falta de ar</strong>
+        <p style="font-size: 9.8pt; margin-top: 1.5mm;">Peito batendo muito rápido, chiado para respirar ou pele muito quente.</p>
+      </div>
+    </div>
+
+    <div class="card mint">
+      <h2 class="sub-title" style="color: var(--ame-green);">Falar como você está se sentindo é cuidar de você!</h2>
+      <p style="font-size: 10.2pt;">
+        Você pode dizer frases simples como: <strong>"Estou com muito calor, preciso sentar na sombra"</strong> ou <strong>"Estou tonto, preciso de água e ajuda"</strong>. Pedir uma pausa é sinal de responsabilidade e autonomia.
+      </p>
+    </div>
+
+    <div class="card warm" style="margin-top: 1mm;">
+      <h2 class="sub-title">Checklist da minha mochila nos dias de calor</h2>
+      <p style="font-size: 9.5pt; margin-bottom: 3mm;">Antes de sair para o curso, escola, passeio ou evento do Projeto A.M.E., confira:</p>
+      <div class="checklist-grid">
+        <div class="check-item"><span class="check-box"></span>Garrafinha de água com meu nome</div>
+        <div class="check-item"><span class="check-box"></span>Boné, chapéu ou sombrinha</div>
+        <div class="check-item"><span class="check-box"></span>Protetor solar e protetor labial</div>
+        <div class="check-item"><span class="check-box"></span>Toalhinha ou lenço para o suor</div>
+        <div class="check-item"><span class="check-box"></span>Soro fisiológico para o nariz (se usar)</div>
+        <div class="check-item"><span class="check-box"></span>Telefone de emergência do responsável</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Parte 1 • Linguagem Simples — Projeto A.M.E.</span>
+    <span class="page-num">4</span>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 5: PARTE 2 - IMPACTOS & PARTICULARIDADES T21 ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="series">Parte 2 • Guia para Famílias, Responsáveis e Equipes</span>
+    <span class="brand-mini">Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.</span>
+  </div>
+
+  <div class="page-body">
+    <span class="section-kicker navy">Impactos na saúde</span>
+    <h1 class="page-title">O que o calor extremo faz no organismo e o olhar atento na T21</h1>
+
+    <div class="grid-2">
+      <div class="card">
+        <strong style="color: var(--sun-orange); font-size: 10.4pt;">Estresse térmico</strong>
+        <p style="font-size: 9.4pt; margin-top: 1.2mm;">O corpo acumula calor e precisa de esforço extra para manter a temperatura normal. Pode causar cansaço, fraqueza e tontura, evoluindo para exaustão se não houver resfriamento.</p>
+      </div>
+      <div class="card">
+        <strong style="color: var(--sun-orange); font-size: 10.4pt;">Desidratação</strong>
+        <p style="font-size: 9.4pt; margin-top: 1.2mm;">A transpiração intensa faz perder água e sais minerais (sódio e potássio). Sinais clássicos: boca seca, fraqueza, tontura e urina escura ou em pouca quantidade.</p>
+      </div>
+      <div class="card rose">
+        <strong style="color: var(--ame-red); font-size: 10.4pt;">Insolação / Golpe de calor (Emergência)</strong>
+        <p style="font-size: 9.4pt; margin-top: 1.2mm;">Condição grave em que o organismo perde o controle da temperatura — <strong>pode ocorrer mesmo sem exposição direta ao sol</strong>, em locais abafados. Exige atendimento imediato (SAMU 192).</p>
+      </div>
+      <div class="card">
+        <strong style="color: var(--sun-orange); font-size: 10.4pt;">Agravo de condições crônicas</strong>
+        <p style="font-size: 9.4pt; margin-top: 1.2mm;">A perda de líquidos e o esforço termorregulador sobrecarregam o coração, os pulmões e os rins, podendo descompensar condições já acompanhadas.</p>
+      </div>
+    </div>
+
+    <div class="card sky" style="border-width: 1.5pt;">
+      <h2 class="sub-title" style="color: var(--ame-navy);">Por que a atenção na T21 precisa ser ativa?</h2>
+      <p style="font-size: 9.6pt; margin-bottom: 2.5mm;">
+        Cada pessoa com Trissomia do 21 é única, mas algumas características comuns tornam fundamental que familiares e monitores <strong>se antecipem</strong> em dias de calor extremo:
+      </p>
+      <ul class="clean navy">
+        <li><strong>Percepção tardia de sede e desconforto:</strong> muitas pessoas com T21 não pedem água espontaneamente ou demoram a relacionar mal-estar físico ao calor. Adote a <strong>hidratação ativa</strong>: ofereça pequenos goles em intervalos combinados (ex.: a cada 30–60 minutos).</li>
+        <li><strong>Sinais comportamentais falam antes das palavras:</strong> irritabilidade repentina, apatia, sonolência fora de hora, lentidão motora, recusa de atividades habituais ou queixas vagas ("tô cansado", "não quero") podem ser os primeiros sinais de estresse térmico ou desidratação.</li>
+        <li><strong>Acompanhe a cor da urina:</strong> urina muito amarelada/escura ou muitas horas sem ir ao banheiro (ou fraldas secas, em crianças pequenas) são alertas claros de baixa hidratação.</li>
+        <li><strong>Comorbidades prevalentes:</strong> cardiopatias congênitas, vias aéreas mais estreitas, pele/olhos sensíveis, hipotonia e uso de medicações contínuas exigem cuidados específicos (detalhados nas próximas páginas).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Parte 2 • Famílias, Responsáveis e Equipes — Projeto A.M.E.</span>
+    <span class="page-num">5</span>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 6: CARDIOPATIAS, RESPIRATÓRIO E HIPOTONIA ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="series">Parte 2 • Atenções Específicas na T21</span>
+    <span class="brand-mini">Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.</span>
+  </div>
+
+  <div class="page-body">
+    <span class="section-kicker navy">Cuidados clínicos na T21</span>
+    <h1 class="page-title">Coração, respiração, sono e fadiga no calor</h1>
+
+    <div class="card rose">
+      <div class="icon-row">
+        <div class="icon-badge red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+        </div>
+        <div>
+          <h2 class="sub-title" style="color: var(--ame-red);">Cardiopatias congênitas (operadas ou em acompanhamento)</h2>
+          <p style="font-size: 9.6pt; margin-bottom: 2mm;">
+            Como as alterações cardíacas são mais frequentes na T21, ondas de calor merecem cuidado redobrado: o coração trabalha mais para dissipar o calor corporal.
+          </p>
+          <ul class="clean red">
+            <li><strong>Hidratação sob orientação:</strong> se houver restrição de líquidos ou uso de diuréticos, siga estritamente a quantidade orientada pelo cardiologista.</li>
+            <li><strong>Sinais de alerta:</strong> falta de ar, cansaço desproporcional, pulso acelerado, tontura ou lábios/extremidades arroxeadas exigem avaliação médica imediata.</li>
+            <li><strong>Medicações:</strong> nunca suspenda ou altere doses por conta própria.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card sky">
+      <div class="icon-row">
+        <div class="icon-badge navy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12Z"/><path d="M12 8v5"/></svg>
+        </div>
+        <div>
+          <h2 class="sub-title">Vias aéreas, rinite, asma e apneia do sono</h2>
+          <p style="font-size: 9.6pt; margin-bottom: 2mm;">
+            Pessoas com T21 costumam ter vias aéreas superiores mais estreitas e maior propensão a rinite, asma e distúrbios respiratórios do sono — quadro que se agrava com ar seco, calor noturno e fumaça.
+          </p>
+          <ul class="clean navy">
+            <li>Mantenha lavagem/umidificação nasal com <strong>soro fisiológico 0,9%</strong> várias vezes ao dia.</li>
+            <li>Deixe o quarto o mais fresco e ventilado possível à noite; noites muito quentes pioram a qualidade do sono e a sonolência diurna.</li>
+            <li>Mantenha inaladores/medicações de crise sempre acessíveis e procure atendimento diante de chiado no peito, tosse persistente ou dificuldade para respirar.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card warm">
+      <div class="icon-row">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e05a1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        </div>
+        <div>
+          <h2 class="sub-title">Hipotonia e fadiga precoce</h2>
+          <p style="font-size: 9.6pt;">
+            A hipotonia muscular faz com que esforços físicos no calor gerem cansaço mais rapidamente. Programe atividades ao ar livre, fisioterapia ou esportes para o <strong>início da manhã ou fim da tarde</strong>, faça pausas regulares à sombra e evite jornadas longas sob sol intenso.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mint">
+      <div class="icon-row">
+        <div class="icon-badge green">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div>
+          <h2 class="sub-title" style="color: var(--ame-green);">Verão na praia e piscina: ouvidos e proteção UV na T21</h2>
+          <p style="font-size: 9.5pt;">
+            Como os canais auditivos costumam ser mais estreitos na T21, há maior tendência a <strong>otites de verão</strong> após piscina ou mar: seque suavemente as orelhas com toalha limpa ao sair da água (sem usar hastes flexíveis) e procure o médico em caso de dor ou coceira. Para quem tem sensibilidade tátil a cremes, <strong>camisetas com proteção UV50+</strong> são grandes aliadas — sempre com supervisão constante na água.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Parte 2 • Atenções Específicas na T21 — Projeto A.M.E.</span>
+    <span class="page-num">6</span>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 7: PELE, OLHOS, SENSORIAL E MEDICAÇÕES ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="series">Parte 2 • Atenções Específicas na T21</span>
+    <span class="brand-mini">Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.</span>
+  </div>
+
+  <div class="page-body">
+    <span class="section-kicker navy">Pele, olhos e saúde emocional</span>
+    <h1 class="page-title">Sensibilidade da pele, conforto sensorial e medicações</h1>
+
+    <div class="grid-2">
+      <div class="card warm">
+        <h2 class="sub-title">Pele seca e lábios sensíveis</h2>
+        <p style="font-size: 9.5pt; margin-bottom: 2mm;">
+          A pele na T21 tende a ser mais ressecada e sensível, sofrendo mais com a baixa umidade e o sol forte.
+        </p>
+        <ul class="clean">
+          <li>Aplique hidratante corporal suave e protetor labial diariamente.</li>
+          <li>Evite banhos muito quentes, que removem a proteção natural da pele.</li>
+          <li>Use protetor solar (FPS 30+) e reaplique conforme transpiração.</li>
+        </ul>
+      </div>
+
+      <div class="card mint">
+        <h2 class="sub-title" style="color: var(--ame-green);">Dica para sensibilidade sensorial</h2>
+        <p style="font-size: 9.5pt; margin-bottom: 2mm;">
+          Algumas pessoas com T21 (ou dupla condição T21 + TEA) sentem incômodo com texturas pegajosas, etiquetas ou chapéus.
+        </p>
+        <ul class="clean green">
+          <li>Teste protetor solar em gel-creme leve, loção fluida ou spray sem cheiro forte.</li>
+          <li>Prefira roupas 100% algodão, sem etiquetas ásperas e com modelagem folgada.</li>
+          <li>Combine o uso do boné/óculos com antecedência, respeitando o conforto individual.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sub-title">Cuidados com os olhos</h2>
+      <p style="font-size: 9.6pt;">
+        Irritação ocular, ressecamento e blefarite são frequentes na T21 e pioram com vento seco, poeira e ar-condicionado. Incentive o uso de óculos escuros com proteção UV em ambientes externos, oriente a <strong>não coçar os olhos</strong> e consulte o oftalmologista para indicação segura de colírio lubrificante.
+      </p>
+    </div>
+
+    <div class="card sky">
+      <h2 class="sub-title">Tireoide, saúde mental e medicações de uso contínuo</h2>
+      <p style="font-size: 9.6pt; margin-bottom: 2.2mm;">
+        O calor intenso pode piorar a ansiedade, a irritabilidade e a qualidade do sono. Além disso, o acompanhamento medicamentoso merece atenção especial:
+      </p>
+      <ul class="clean navy">
+        <li><strong>Hipotireoidismo e medicações crônicas:</strong> mantenha os horários regulares e o acompanhamento médico; alterações na tireoide podem influenciar a tolerância ao calor e o nível de energia.</li>
+        <li><strong>Medicações psicotrópicas / TDAH (quando presentes):</strong> conforme alerta do Ministério da Saúde, alguns antipsicóticos, ansiolíticos e estimulantes podem interferir na regulação da temperatura ou na transpiração. Quem utiliza <strong>lítio</strong> tem maior risco de intoxicação quando desidratado — procure atendimento diante de tremores, diarreia, vômitos, confusão ou andar instável.</li>
+        <li><strong>Regra de ouro:</strong> nunca interrompa ou mude doses por conta própria. Armazene os remédios em local fresco e ao abrigo do sol.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Parte 2 • Pele, Olhos e Medicações — Projeto A.M.E.</span>
+    <span class="page-num">7</span>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 8: CASA, ESCOLA, TRANSPORTE E FASES DA VIDA ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="series">Parte 2 • Rotina Segura em Todas as Fases</span>
+    <span class="brand-mini">Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.</span>
+  </div>
+
+  <div class="page-body">
+    <span class="section-kicker">Em casa, na escola e na rua</span>
+    <h1 class="page-title">Proteção por faixa etária e segurança no ambiente</h1>
+
+    <div class="grid-2">
+      <div class="card warm">
+        <h2 class="sub-title">Bebês e crianças com T21</h2>
+        <ul class="clean">
+          <li>Mantenha em ambientes frescos, com roupas leves e sem exposição direta ao sol.</li>
+          <li><strong>Menores de 6 meses em aleitamento materno exclusivo:</strong> oferecer o peito com mais frequência, sem dar água, chás ou outros líquidos.</li>
+          <li>Observe sinais de alerta: redução de urina/fraldas secas, sonolência excessiva, irritabilidade, febre ou esforço para respirar.</li>
+        </ul>
+      </div>
+
+      <div class="card sky">
+        <h2 class="sub-title">Adultos com T21 a partir de 40–50 anos</h2>
+        <ul class="clean navy">
+          <li>Como o envelhecimento fisiológico pode ocorrer mais cedo na T21, adote os mesmos cuidados recomendados para <strong>pessoas idosas</strong>.</li>
+          <li>Reforce oferta de água ao longo do dia e observe sinais de fraqueza, confusão mental, queda de pressão ou sonolência.</li>
+          <li>Mantenha contato frequente com quem mora sozinho ou tem menor rede de apoio.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sub-title">Ambientes frescos, fumaça e conservação de alimentos</h2>
+      <div class="grid-2" style="margin-top: 1.5mm;">
+        <ul class="clean">
+          <li><strong>Em casa:</strong> feche janelas e cortinas nos horários de sol direto; use ventiladores ou ar-condicionado. Bibliotecas, centros comunitários e espaços climatizados podem servir de refúgio.</li>
+          <li><strong>Se houver fumaça:</strong> mantenha janelas fechadas, evite atividades ao ar livre e use máscara <strong>PFF2 ou N95</strong> se precisar sair.</li>
+        </ul>
+        <ul class="clean">
+          <li><strong>Alimentos seguros:</strong> o calor acelera a deterioração e aumenta intoxicações alimentares. Mantenha perecíveis refrigerados e use bolsa térmica para lanches da escola ou do trabalho.</li>
+          <li><strong>Alertas oficiais:</strong> acompanhe avisos da Defesa Civil e da Secretaria de Saúde do seu município.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card rose" style="border-width: 1.8pt; margin-top: auto;">
+      <div class="icon-row">
+        <div class="icon-badge red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+          <h2 class="sub-title" style="color: var(--ame-red);">SEGURANÇA MÁXIMA EM VEÍCULOS</h2>
+          <p style="font-size: 10pt; font-weight: 600; color: #7f1d1d;">
+            NUNCA deixe crianças, pessoas com deficiência, pessoas idosas ou animais sozinhos dentro de veículos estacionados — nem por poucos minutos e nem com os vidros parcialmente abertos. A temperatura interna sobe rapidamente e coloca a vida em risco.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Parte 2 • Rotina Segura — Projeto A.M.E.</span>
+    <span class="page-num">8</span>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 9: TRABALHO, CURSOS E EVENTOS (PROJETO AME) ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="series">Parte 2 • Trabalho, Cursos e Eventos (DNA Projeto A.M.E.)</span>
+    <span class="brand-mini">Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.</span>
+  </div>
+
+  <div class="page-body">
+    <span class="section-kicker green">Inclusão no Trabalho</span>
+    <h1 class="page-title">Cuidados em feiras, eventos, cursos e deslocamentos</h1>
+    <p class="lead">
+      Nossos <strong>Atendentes Muito Especiais</strong> atuam com brilho em feiras, congressos, eventos corporativos e capacitações. Garantir conforto térmico nessas jornadas protege a saúde e sustenta o protagonismo profissional.
+    </p>
+
+    <div class="grid-3">
+      <div class="card warm">
+        <strong style="color: var(--sun-orange); font-size: 10pt;">1. Antes de sair</strong>
+        <ul class="clean" style="margin-top: 2mm;">
+          <li>Alimentação leve antes do turno.</li>
+          <li>Garrafinha identificada já cheia de água fresca.</li>
+          <li>Protetor solar aplicado e boné para o trajeto.</li>
+          <li>Uniforme limpo, leve e calçado confortável.</li>
+        </ul>
+      </div>
+
+      <div class="card sky">
+        <strong style="color: var(--ame-navy); font-size: 10pt;">2. Durante o turno</strong>
+        <ul class="clean navy" style="margin-top: 2mm;">
+          <li>Pausas de hidratação a cada 45–60 minutos.</li>
+          <li>Ponto de apoio com água fresca e cadeiras à sombra ou climatizado.</li>
+          <li>Atenção redobrada em pavilhões cheios ou áreas externas.</li>
+          <li>Revezamento em tarefas de pé ou sob luz forte.</li>
+        </ul>
+      </div>
+
+      <div class="card mint">
+        <strong style="color: var(--ame-green); font-size: 10pt;">3. Transporte e volta</strong>
+        <ul class="clean green" style="margin-top: 2mm;">
+          <li>Aguardar ônibus/metrô na sombra sempre que possível.</li>
+          <li>Beber água ao chegar ao local e ao retornar para casa.</li>
+          <li>Ter o contato do responsável atualizado na escala/crachá.</li>
+          <li>Observar cansaço acumulado ao fim do dia.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card navy" style="margin-top: 0.5mm;">
+      <h2 class="sub-title">Para monitores, coordenadores e empresas contratantes</h2>
+      <div class="grid-2" style="margin-top: 1.5mm;">
+        <ul class="clean white">
+          <li><strong>Apoie respeitando a autonomia:</strong> em vez de infantilizar, faça convites naturais e coletivos — <em>"Pessoal, pausa de 5 minutos para todo mundo beber água!"</em></li>
+          <li><strong>Observe sem invadir:</strong> perceba rapidamente se algum atendente ficou mais quieto, corado, suando muito ou menos ágil que o habitual.</li>
+        </ul>
+        <ul class="clean white">
+          <li><strong>Estrutura digna:</strong> garanta acesso fácil a bebedouro, banheiro e local fresco para descanso entre turnos.</li>
+          <li><strong>Comunicação alinhada:</strong> em caso de indisposição, acione imediatamente a coordenação e o responsável de referência.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card warm" style="margin-top: auto;">
+      <h2 class="sub-title" style="color: var(--sun-orange);">Dicas extras para o Verão no Brasil</h2>
+      <div class="grid-3" style="margin-top: 1.5mm;">
+        <div>
+          <strong style="color: var(--ame-navy); font-size: 9.3pt;">Dengue e repelente</strong>
+          <p style="font-size: 8.8pt; margin-top: 0.8mm;">Elimine água parada em casa. Ao sair, aplique <strong>primeiro o protetor solar</strong>, aguarde 15 min e passe o repelente adequado à idade por cima.</p>
+        </div>
+        <div>
+          <strong style="color: var(--ame-navy); font-size: 9.3pt;">Chuvas fortes e raios</strong>
+          <p style="font-size: 8.8pt; margin-top: 0.8mm;">Evite andar em áreas alagadas (risco de leptospirose e buracos ocultos) e nunca se abrigue sob árvores durante tempestades com raios.</p>
+        </div>
+        <div>
+          <strong style="color: var(--ame-navy); font-size: 9.3pt;">Hidratação criativa</strong>
+          <p style="font-size: 8.8pt; margin-top: 0.8mm;">Ofereça frutas geladas, picolés naturais ou água saborizada com laranja/hortelã. Evite alimentos sem refrigeração em praias e passeios.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Parte 2 • Trabalho, Cursos e Eventos — Projeto A.M.E.</span>
+    <span class="page-num">9</span>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 10: 7 PILARES DE CUIDADOS PESSOAIS ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="series">Parte 2 • Resumo de Cuidados Pessoais</span>
+    <span class="brand-mini">Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.</span>
+  </div>
+
+  <div class="page-body">
+    <span class="section-kicker">Guia Rápido • Ministério da Saúde</span>
+    <h1 class="page-title">7 pilares de cuidados pessoais no dia a dia</h1>
+
+    <div class="grid-2">
+      <div class="card">
+        <strong style="color: var(--sun-orange);">1. Proteção contra sol e calor</strong>
+        <p style="font-size: 9.4pt; margin-top: 1mm;">Use roupas leves e claras, aplique protetor solar, utilize chapéu ou sombrinha e procure permanecer à sombra sempre que possível.</p>
+      </div>
+      <div class="card">
+        <strong style="color: var(--sun-orange);">2. Hidratação constante</strong>
+        <p style="font-size: 9.4pt; margin-top: 1mm;">Beba água regularmente mesmo sem sede. Evite bebidas alcoólicas, muito açucaradas ou com excesso de cafeína (café, chá-mate, chá-preto, refrigerantes). Em perdas importantes, siga orientação profissional para soro de reidratação oral.</p>
+      </div>
+      <div class="card">
+        <strong style="color: var(--sun-orange);">3. Pele e lábios hidratados</strong>
+        <p style="font-size: 9.4pt; margin-top: 1mm;">Use hidratante corporal e protetor labial para diminuir o ressecamento e rachaduras provocados pelo ar seco.</p>
+      </div>
+      <div class="card">
+        <strong style="color: var(--sun-orange);">4. Nariz e olhos protegidos</strong>
+        <p style="font-size: 9.4pt; margin-top: 1mm;">Soro fisiológico 0,9% ajuda a manter o nariz hidratado. Se a irritação nos olhos persistir, procure um profissional de saúde antes de usar lubrificantes oculares.</p>
+      </div>
+      <div class="card">
+        <strong style="color: var(--sun-orange);">5. Refresque-se com segurança</strong>
+        <p style="font-size: 9.4pt; margin-top: 1mm;">Tome banhos frescos (evite água muito quente). Em piscina, rio ou mar, escolha locais seguros, evite correntezas e <strong>nunca entre na água sozinho</strong>.</p>
+      </div>
+      <div class="card">
+        <strong style="color: var(--sun-orange);">6. Ajuste a rotina</strong>
+        <p style="font-size: 9.4pt; margin-top: 1mm;">Consulte a previsão do tempo, planeje saídas e atividades físicas para os horários mais frescos e evite esforço intenso nos picos de calor e baixa umidade.</p>
+      </div>
+    </div>
+
+    <div class="card warm">
+      <strong style="color: var(--ame-navy); font-size: 10.4pt;">7. Prefira uma alimentação leve</strong>
+      <p style="font-size: 9.6pt; margin-top: 1mm;">
+        Priorize frutas ricas em água, legumes, verduras e preparações de fácil digestão. Evite refeições muito volumosas ou gordurosas, que exigem mais energia digestiva e aumentam a sensação de mal-estar nos dias quentes.
+      </p>
+    </div>
+
+    <div class="card mint" style="margin-top: auto;">
+      <strong style="color: var(--ame-green);">Rede de apoio faz a diferença</strong>
+      <p style="font-size: 9.5pt; margin-top: 1mm;">
+        Pergunte como pode ajudar. Oferecer água, acompanhar até um local fresco ou auxiliar no acesso ao serviço de saúde — sempre respeitando as necessidades e a autonomia de cada pessoa — salva vidas em ondas de calor.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Parte 2 • 7 Pilares de Cuidados Pessoais — Projeto A.M.E.</span>
+    <span class="page-num">10</span>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 11: EMERGÊNCIA ==================== -->
+<section class="page">
+  <div class="page-header" style="background: #fef2f2; border-bottom-color: #fecaca;">
+    <span class="series" style="color: var(--ame-red);">Protocolo de Emergência • Ação Imediata</span>
+    <span class="brand-mini">Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.</span>
+  </div>
+
+  <div class="page-body">
+    <span class="section-kicker red">Urgência Médica</span>
+    <h1 class="page-title" style="color: var(--ame-red);">Quando buscar ajuda urgente e como agir</h1>
+
+    <div class="card rose" style="border-width: 1.8pt;">
+      <h2 class="sub-title" style="color: var(--ame-red);">Ligue IMEDIATAMENTE para o SAMU (192) se houver:</h2>
+      <div class="grid-2" style="margin-top: 2mm;">
+        <ul class="clean red">
+          <li><strong>Confusão mental</strong>, desorientação ou fala arrastada</li>
+          <li><strong>Desmaio</strong> ou perda de consciência</li>
+          <li><strong>Convulsões</strong></li>
+        </ul>
+        <ul class="clean red">
+          <li><strong>Temperatura corporal muito elevada</strong> (pele muito quente)</li>
+          <li><strong>Dificuldade para respirar</strong> ou chiado intenso</li>
+          <li><strong>Vômitos persistentes</strong> ou fraqueza extrema</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card sky">
+      <h2 class="sub-title">Primeiros cuidados enquanto o socorro chega</h2>
+      <ul class="clean navy" style="margin-top: 1.5mm;">
+        <li><strong>1. Tire do calor:</strong> leve a pessoa imediatamente para um local fresco, ventilado ou com sombra.</li>
+        <li><strong>2. Alivie as roupas:</strong> retire excesso de roupas, sapatos, bonés ou acessórios apertados.</li>
+        <li><strong>3. Resfrie o corpo:</strong> aplique panos molhados com água fresca no pescoço, axilas, virilhas e rosto, ou borrife água fresca ventilando o corpo.</li>
+        <li><strong>4. CUIDADO CRÍTICO COM LÍQUIDOS:</strong> <strong>NÃO ofereça água ou qualquer líquido</strong> se a pessoa estiver confusa, sonolenta, inconsciente ou com dificuldade para engolir (risco de engasgo/aspiração).</li>
+      </ul>
+    </div>
+
+    <h2 class="sub-title" style="margin-top: 1mm;">Telefones de Emergência (Gratuitos em todo o Brasil)</h2>
+    <div class="grid-3">
+      <div class="emergency-num-card">
+        <div class="dial">192</div>
+        <div class="label">SAMU</div>
+        <div class="desc">Emergências médicas e insolação grave</div>
+      </div>
+      <div class="emergency-num-card" style="border-color: var(--sun-orange);">
+        <div class="dial" style="color: var(--sun-orange);">193</div>
+        <div class="label">Bombeiros</div>
+        <div class="desc">Resgate, incêndios e emergências</div>
+      </div>
+      <div class="emergency-num-card" style="border-color: var(--ame-navy);">
+        <div class="dial" style="color: var(--ame-navy);">199</div>
+        <div class="label">Defesa Civil</div>
+        <div class="desc">Alertas climáticos e ocorrências</div>
+      </div>
+    </div>
+
+    <div class="card warm" style="margin-top: auto;">
+      <p style="font-size: 9.4pt;">
+        <strong>Dica para famílias e escolas:</strong> salve no celular e mantenha em local visível o telefone do pediatra/cardiologista de referência, a lista atualizada de medicações de uso contínuo e a unidade de saúde (UBS/UPA) mais próxima.
+      </p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Emergência: 192 SAMU • 193 Bombeiros • 199 Defesa Civil</span>
+    <span class="page-num">11</span>
+  </div>
+</section>
+
+<!-- ==================== PÁGINA 12: CONTRACAPA INSTITUCIONAL ==================== -->
+<section class="page">
+  <div class="page-header">
+    <span class="series">Créditos, Realização e Apoio</span>
+    <span class="brand-mini">Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>.</span>
+  </div>
+
+  <div class="page-body" style="justify-content: space-between;">
+    <div style="display: flex; flex-direction: column; gap: 4.5mm;">
+      <span class="section-kicker navy">Realização</span>
+      <div class="card navy" style="padding: 6mm;">
+        <div style="font-size: 16pt; font-weight: 800; letter-spacing: -0.01em;">
+          Projeto <span class="ame-a">A</span>.<span class="ame-m">M</span>.<span class="ame-e">E</span>. — Atendentes Muito Especiais
+        </div>
+        <p style="font-size: 9.8pt; margin-top: 1.5mm;">
+          <strong>A.B.I.A.T. — Associação Brasileira de Inclusão Através do Trabalho</strong><br>
+          Promovendo capacitação, autonomia e inclusão digna de pessoas com deficiência intelectual e T21 no mercado de trabalho e em eventos.
+        </p>
+        <p style="font-size: 9.5pt; margin-top: 2.5mm; color: #fde68a; font-weight: 700;">
+          Versão digital gratuita e atualizada: https://projetoame.org/calor-extremo
+        </p>
+      </div>
+
+      <div class="card">
+        <h2 class="sub-title">Fonte Oficial e Referência</h2>
+        <p style="font-size: 9.4pt;">
+          Conteúdo educativo adaptado a partir da publicação oficial <strong><em>Série Saúde nas Emergências: Calor Extremo</em></strong> (Volume 1, 1ª edição, Dezembro de 2026), produzida pelo <strong>Departamento de Emergências em Saúde Pública — Comunicação de Risco e Engajamento Comunitário — Ministério da Saúde / SUS</strong>, complementado com orientações específicas de acessibilidade e cuidado voltadas à comunidade T21.
+        </p>
+      </div>
+
+      <div class="card warm">
+        <h2 class="sub-title">Nota Educativa Importante</h2>
+        <p style="font-size: 9.2pt;">
+          Esta cartilha tem caráter exclusivamente <strong>informativo e educativo</strong> e não substitui consultas, diagnósticos ou orientações individualizadas de médicos e profissionais de saúde — especialmente em casos de cardiopatias congênitas, doenças respiratórias, distúrbios da tireoide ou uso contínuo de medicamentos.
+        </p>
+      </div>
+    </div>
+
+    <div class="sponsor-box">
+      <div class="sponsor-tag">Apoio Gráfico &amp; Impressão • Edição 2º Encontro de Inclusão Através do Trabalho (30/01/2027)</div>
+      <div class="sponsor-slot">
+        [ Espaço reservado para logotipo do patrocinador gráfico ]
+      </div>
+    </div>
+
+    <div style="text-align: center; font-size: 8.5pt; color: var(--muted); padding-top: 2mm; border-top: 1pt solid var(--line);">
+      <strong>Projeto A.M.E. / A.B.I.A.T.</strong> • projetoame.org • Distribuição gratuita — Venda proibida.<br>
+      Tecnologia &amp; Infraestrutura operadas por <strong>Nova Era Tecnologia</strong> (novaeratec.com.br)
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span>Edição 2027 • Compartilhe com famílias, escolas e equipes</span>
+    <span class="page-num">12</span>
+  </div>
+</section>
+
+</body>
+</html>
