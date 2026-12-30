@@ -596,7 +596,10 @@ $csrf_token   = $_SESSION['csrf_projeto_verao'];
             btnEnviar.disabled = false;
             btnEnviar.innerHTML = '<i class="fas fa-paper-plane mr-2"></i>Enviar Pedido de Ajuda com Localização';
             if (json && json.success) {
-                mostrarFeedback('success', json.message || 'Pedido enviado! Aguarde nossa equipe na sombra.');
+                mostrarFeedback('success', json.message || 'Pedido pronto! Aguarde nossa equipe na sombra.', json.wa_url || null);
+                if (json.mode === 'wa_me' && json.wa_url) {
+                    window.open(json.wa_url, '_blank', 'noopener');
+                }
             } else {
                 mostrarFeedback('warning', (json && json.message) ? json.message : 'Não foi possível enviar automaticamente.', json ? json.wa_url : null);
             }

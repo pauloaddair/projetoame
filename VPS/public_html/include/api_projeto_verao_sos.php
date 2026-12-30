@@ -91,10 +91,11 @@ if (is_readable($cfg_path)) {
 }
 
 $evento_nome = trim((string)(getenv('PROJETO_VERAO_EVENTO_NOME') ?: ($cfg['evento_nome'] ?? 'Evento Projeto A.M.E.')));
-$evogo_base = rtrim((string)(getenv('EVOGO_BASE_URL') ?: ($cfg['evogo_base_url'] ?? 'https://evogo.netmailing.com.br')), '/');
-$evogo_inst = trim((string)(getenv('EVOGO_INSTANCE') ?: ($cfg['evogo_instance'] ?? 'GONET1200')));
-$evogo_key  = trim((string)(getenv('EVOGO_API_KEY') ?: ($cfg['evogo_api_key'] ?? '')));
-$destino    = preg_replace('/\D/', '', (string)(getenv('PROJETO_VERAO_DESTINO') ?: ($cfg['destino_whatsapp'] ?? '')));
+$modo_envio  = trim((string)(getenv('PROJETO_VERAO_MODO_ENVIO') ?: ($cfg['modo_envio'] ?? 'wa_me')));
+$evogo_base  = rtrim((string)(getenv('EVOGO_BASE_URL') ?: ($cfg['evogo_base_url'] ?? 'https://evogo.netmailing.com.br')), '/');
+$evogo_inst  = trim((string)(getenv('EVOGO_INSTANCE') ?: ($cfg['evogo_instance'] ?? 'GONET1200')));
+$evogo_key   = trim((string)(getenv('EVOGO_API_KEY') ?: ($cfg['evogo_api_key'] ?? '')));
+$destino     = preg_replace('/\D/', '', (string)(getenv('PROJETO_VERAO_DESTINO') ?: ($cfg['destino_whatsapp'] ?? '')));
 $fallback_wa = preg_replace('/\D/', '', (string)(getenv('PROJETO_VERAO_FALLBACK_WA') ?: ($cfg['whatsapp_fallback_numero'] ?? $destino)));
 
 if (strlen($destino) === 10 || strlen($destino) === 11) {
@@ -144,14 +145,14 @@ $wa_fallback_url = $fallback_wa !== ''
     ? 'https://wa.me/' . $fallback_wa . '?text=' . rawurlencode($mensagem)
     : 'https://wa.me/?text=' . rawurlencode($mensagem);
 
-// Se credenciais/destino ainda nao configurados neste ambiente, orienta fallback imediato
-if ($evogo_key === '' || $destino === '') {
+// Modo direto via wa.me (padrao atual) ou quando Evolution GO nao estiver ativo
+if ($modo_envio === 'wa_me' || $evogo_key === '' || $destino === '') {
     $_SESSION['projeto_verao_last_sos'] = $agora;
     echo json_encode([
-        'success' => false,
-        'fallback_only' => true,
+        'success' => true,
+        'mode' => 'wa_me',
         'wa_url' => $wa_fallback_url,
-        'message' => 'Envio automático ainda não configurado neste ambiente. Toque no botão abaixo para enviar sua localização agora pelo WhatsApp.'
+        'message' => 'Mensagem pronta com sua localização! Toque no botão verde abaixo para enviar agora pelo WhatsApp da coordenação.'
     ]);
     exit;
 }
